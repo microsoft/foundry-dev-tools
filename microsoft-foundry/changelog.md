@@ -2,6 +2,20 @@
 
 Notable changes to the Microsoft Foundry Canvas plugin for GitHub Copilot App.
 
+## Version 1.0.21
+
+This release tightens Agent Inspector session access, updates governance policy portal links, and fixes directory-switching and agent-creation behavior.
+
+### Changed
+
+- **Agent Inspector access**: Scope Agent Inspector access to the active session and local agent port, and prompt to reopen it from **Inspect Locally** in Builder if access expires.
+
+### Fixed
+
+- **Policy portal links**: Remove the preview flight query parameter from **View policy** links to Microsoft Foundry Portal.
+- **Directory switching**: Keep existing subscription and project resource loading running when a directory switch is cancelled or fails.
+- **Agent Type panel**: Preserve the panel's expanded or collapsed state during agent creation.
+
 ## Version 1.0.20
 
 This release adds Foundry organization governance policy support, separates Agent Inspector into its own tab, adds a footer privacy link, and improves model selection and region warnings.
