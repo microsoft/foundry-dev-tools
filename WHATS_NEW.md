@@ -1,5 +1,24 @@
 # What's New in Foundry Toolkit for VS Code
 
+## Version 1.6.23 - 2 December, 2026
+
+This release of Microsoft Foundry Toolkit for VS Code expands LangGraph Python code generation across deployed models, Prompt Agents, and local agents. It also restores deployment for legacy hosted-agent manifests and improves Copilot tracing guidance for LangGraph workspaces.
+
+### Added
+
+- **LangGraph code for deployed models**: Generate LangGraph Python code from **View Code** on supported OpenAI-compatible and Anthropic models in Microsoft Foundry projects, with Microsoft Entra ID or API key authentication and Responses API or Completions API selection when both are available.
+- **LangGraph code for Prompt Agents**: Choose **LangGraph** alongside **Microsoft Agent Framework** from **View Code** or **View Snippets** on a deployed Microsoft Foundry Prompt Agent in Agent Builder to generate a Python snippet or starter project with multi-turn conversation state.
+- **LangGraph code for local agents**: Generate LangGraph Python agent code from **View Code** for local agents in Agent Builder using supported Microsoft Foundry models, preserving system instructions, custom tools, and local MCP server configurations (including disconnected servers) with API key or Microsoft Entra ID authentication.
+
+### Changed
+
+- **Model View Code API selection**: **Choose API Type** lists **Responses API** first as the default option for supported models.
+
+### Fixed
+
+- **Legacy hosted-agent deployment**: Legacy `agent.yaml` and `agent.yml` manifests with empty `cpu` or `memory` placeholders no longer block opening **Deploy Hosted Agent**. Empty placeholders are treated as unset while invalid resource settings remain blocked.
+- **LangGraph tracing guidance**: Copilot tracing guidance now recognizes LangGraph workspaces and provides LangChain and LangGraph tracing guidance instead of falling back to generic guidance.
+
 ## Version 1.6.22 - 25 November, 2026
 
 This release of Microsoft Foundry Toolkit for VS Code makes prompt-agent toolboxes available without changing settings, updates Copilot guidance for Python agents, and removes unnecessary model policy error notifications.
