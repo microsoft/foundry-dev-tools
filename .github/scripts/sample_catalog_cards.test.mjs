@@ -448,7 +448,13 @@ function runGenerator(root, argument) {
 function runIncremental(root, previous, discoveredPaths, scenario = {}) {
     const generator = new URL('./generate_sample_catalog.mjs', import.meta.url);
     const targetSha = 'b'.repeat(40);
-    const tree = discoveredPaths.map(templatePath => ({ path: `${templatePath}/azure.yaml`, type: 'blob' }));
+    const tree = [
+        ...discoveredPaths.flatMap(path => [
+            { path, type: 'tree', mode: '040000', sha: '1'.repeat(40) },
+            { path: `${path}/azure.yaml`, type: 'blob' },
+        ]),
+        { path: 'LICENSE', type: 'blob', mode: '100644', sha: '2'.repeat(40) },
+    ];
     const addedPaths = discoveredPaths.filter(templatePath => !previous.templates.some(template => template.path === templatePath));
     const code = `
         import assert from 'node:assert/strict';
@@ -601,8 +607,12 @@ function runIncremental(root, previous, discoveredPaths, scenario = {}) {
                 return Response.json({ choices: [{ message: { content: JSON.stringify(content) } }] });
             }
             sourceRequests.push(url);
-            assert.ok(url.includes(${JSON.stringify(targetSha)}), 'All source requests must be pinned');
-            if (url.includes('/git/trees/')) return Response.json({ tree: ${JSON.stringify(tree)}, truncated: !!scenario.truncated });
+            if (url.includes('/git/trees/')) {
+                assert.ok(url.includes(${JSON.stringify(targetSha)}) || url.includes(${JSON.stringify(previous.commitSha)}),
+                    'Tree requests must use the target or catalog pin');
+                return Response.json({ tree: ${JSON.stringify(tree)}, truncated: !!scenario.truncated });
+            }
+            assert.ok(url.includes(${JSON.stringify(targetSha)}), 'All file requests must use the target pin');
             if (url.endsWith('/README.md')) {
                 const existing = !addedPaths.some(templatePath => url.includes('/' + templatePath + '/'));
                 return scenario.missingReadme || (existing && scenario.missingExistingReadme)
