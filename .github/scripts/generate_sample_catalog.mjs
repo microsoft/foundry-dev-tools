@@ -375,7 +375,7 @@ function parseCommitShaArg() {
  * without hard-coding the layout.
  *
  * @param {string} ref
- * @returns {Promise<{tree: Array<{path: string, type: string}>, truncated: boolean}>}
+ * @returns {Promise<{tree: Array<{path: string, type: string, sha: string, mode: string}>, truncated: boolean}>}
  */
 async function fetchRepoTree(ref) {
     const data = await fetchJson(`${SAMPLES_REPO_API}/git/trees/${ref}?recursive=1`);
@@ -965,7 +965,6 @@ function displayNameFromPath(samplePath) {
  *
  * @param {string} commitSha
  * @param {Array<any>} [previousTemplates] Preserve these entries verbatim during incremental sync.
- * @returns {Promise<Array<{language: string, framework: string, protocol: string, displayName: string, description: string, path: string, requiresModel: boolean}>>}
  */
 async function scanTemplates(commitSha, previousTemplates) {
     /** @type {Array<{language: string, framework: string, protocol: string, displayName: string, description: string, path: string, requiresModel: boolean}>} */
@@ -1023,7 +1022,7 @@ async function scanTemplates(commitSha, previousTemplates) {
         }
     }
 
-    return templates;
+    return { templates, tree };
 }
 
 /**
@@ -1410,6 +1409,23 @@ If reviewCorrection is supplied, its previousResponse failed validation. Correct
     }
 }
 
+/**
+ * @param {Awaited<ReturnType<typeof fetchRepoTree>>['tree']} tree
+ * @param {string[]} paths
+ * @param {string} ref
+ */
+function packagedSourceIds(tree, paths, ref) {
+    const entries = new Map(tree.map(entry => [entry.path, entry]));
+    return new Map(paths.map(path => {
+        const entry = entries.get(path);
+        const expectedType = path === 'LICENSE' ? 'blob' : 'tree';
+        if (entry?.type !== expectedType || !/^[a-f0-9]{40}$/.test(entry.sha) || !/^[0-7]{6}$/.test(entry.mode)) {
+            throw new Error(`Missing ${expectedType} identity for ${path} at ${ref}`);
+        }
+        return [path, `${entry.mode}:${entry.sha}`];
+    }));
+}
+
 async function scanSyncCatalog(commitSha, definitions) {
     if (!/^[a-f0-9]{40}$/i.test(commitSha ?? '')) throw new Error('Incremental sync requires a full source commit SHA');
     if (AI_REFINE || IGNORE_EXISTING) throw new Error('Incremental sync cannot refine or replace existing entries');
@@ -1417,17 +1433,31 @@ async function scanSyncCatalog(commitSha, definitions) {
     const previous = JSON.parse(baseline.toString('utf8').replace(/^\uFEFF/, ''));
     buildCatalogWithCards(previous, definitions);
     if (previous.repo !== SAMPLES_REPO_URL) throw new Error('Incremental sync must use the existing source repository');
-    const scanned = await scanTemplates(commitSha, previous.templates);
+    const { templates: scanned, tree } = await scanTemplates(commitSha, previous.templates);
     const scannedPaths = new Set(scanned.map(template => template.path));
     const previousPaths = new Set(previous.templates.map(template => template.path));
     const added = scanned.filter(template => !previousPaths.has(template.path));
     const removed = previous.templates.filter(template => !scannedPaths.has(template.path));
-    if (!added.length && !removed.length) {
-        console.log('No added or removed samples; preserving the catalog snapshot.');
+    const hasMembershipChanges = added.length > 0 || removed.length > 0;
+    let changedSources = [];
+    if (!hasMembershipChanges && commitSha !== previous.commitSha) {
+        const paths = [...previousPaths, 'LICENSE'];
+        const baselineTree = await fetchRepoTree(previous.commitSha);
+        if (baselineTree.truncated) throw new Error('Incremental sync requires a complete baseline source tree');
+        // Directory object IDs cover tracked file names, bytes, and modes at every depth.
+        const baselineIds = packagedSourceIds(baselineTree.tree, paths, previous.commitSha);
+        const targetIds = packagedSourceIds(tree, paths, commitSha);
+        changedSources = paths.filter(path => baselineIds.get(path) !== targetIds.get(path));
+    }
+    const noChanges = !hasMembershipChanges && changedSources.length === 0;
+    if (noChanges) {
+        console.log('No template membership or packaged source changes; preserving the catalog snapshot.');
         writeSummary(scanned.length);
+    } else if (!hasMembershipChanges) {
+        console.log(`Packaged source changed without membership changes: ${changedSources.join(', ')}`);
     }
     return { commitSha, repo: SAMPLES_REPO_URL, baselineHash: createHash('sha256').update(baseline).digest('hex'),
-        previous, definitions, scanned, added, removed, noChanges: !added.length && !removed.length };
+        previous, definitions, scanned, added, removed, noChanges, hasMembershipChanges };
 }
 
 async function generateSyncMetadata(state) {
@@ -1562,7 +1592,16 @@ Respond ONLY with {"detailsPatch":{},"fieldReviews":{"summary":{"action":"keep",
 
 function writeSyncCatalog(state) {
     if (createHash('sha256').update(readFileSync(OUTPUT_PATH)).digest('hex') !== state.baselineHash) throw new Error('Catalog baseline changed during sync');
-    const output = writeCatalogWithCards(state.source, state.reviewed, OUTPUT_PATH);
+    const { previous, commitSha } = state;
+    const source = state.hasMembershipChanges ? state.source : {
+        ...previous, commitSha, generatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+    };
+    const definitions = state.hasMembershipChanges ? state.reviewed : { ...state.definitions, sourceCommitSha: commitSha };
+    if (commitSha !== previous.commitSha) {
+        // The old download metadata points at a different pin; packaging will replace it.
+        source.templates = source.templates.map(({ downloadUrl, sha256, sizeBytes, ...template }) => template);
+    }
+    const output = writeCatalogWithCards(source, definitions, OUTPUT_PATH);
     console.log(`Incremental sync: ${state.added.length} added, ${state.removed.length} removed; ${output.templates.length} templates, ${output.cards.length} cards. Updated catalog snapshot.`);
     writeSummary(output.templates.length);
 }
@@ -1572,7 +1611,8 @@ const SYNC_HANDLERS = { metadata: generateSyncMetadata, group: groupSyncCards, d
 
 async function syncCatalog(commitSha, definitions) {
     const state = await scanSyncCatalog(commitSha, definitions);
-    if (!state.noChanges) for (const stage of SYNC_STAGES.slice(1)) await SYNC_HANDLERS[stage](state);
+    if (state.hasMembershipChanges) for (const stage of SYNC_STAGES.slice(1, -1)) await SYNC_HANDLERS[stage](state);
+    if (!state.noChanges) writeSyncCatalog(state);
 }
 
 async function runSyncStage(stage, commitSha) {
@@ -1584,12 +1624,16 @@ async function runSyncStage(stage, commitSha) {
     if (stage === 'scan') {
         const previous = JSON.parse(readFileSync(OUTPUT_PATH, 'utf8').replace(/^\uFEFF/, ''));
         state = await scanSyncCatalog(commitSha, { sourceCommitSha: previous.commitSha, patterns: previous.patterns, cards: previous.cards });
-        if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `has_changes=${!state.noChanges}\n`);
+        if (process.env.GITHUB_OUTPUT) {
+            appendFileSync(process.env.GITHUB_OUTPUT, `has_changes=${!state.noChanges}\nhas_membership_changes=${state.hasMembershipChanges}\n`);
+        }
     } else {
         state = JSON.parse(readFileSync(statePath, 'utf8'));
         if (state.commitSha !== commitSha || state.repo !== SAMPLES_REPO_URL ||
             state.baselineHash !== createHash('sha256').update(readFileSync(OUTPUT_PATH)).digest('hex')) throw new Error('Sync state does not match source or catalog baseline');
-        const required = SYNC_STAGES[SYNC_STAGES.indexOf(stage) - 1];
+        const contentOnly = !state.noChanges && !state.hasMembershipChanges;
+        if (contentOnly && stage !== 'write') throw new Error(`Content-only sync does not require the ${stage} stage`);
+        const required = contentOnly ? 'scan' : SYNC_STAGES[SYNC_STAGES.indexOf(stage) - 1];
         if (state.completedStage !== required) throw new Error(`Stage ${stage} requires completed ${required}`);
         warnings.push(...state.warnings);
         if (!state.noChanges) await SYNC_HANDLERS[stage](state);
@@ -1637,7 +1681,7 @@ async function main() {
     console.log(`Using commit: ${commitSha}`);
 
     console.log('Scanning templates...');
-    const templates = await scanTemplates(commitSha);
+    const { templates } = await scanTemplates(commitSha);
     console.log(`Found ${templates.length} templates`);
 
     // Step 1: Preserve existing PM-curated displayName/description values,
