@@ -67,10 +67,14 @@ executing the samples. Each ZIP starts at the template root, preserves tracked
 file paths and executable bits, and rejects symlinks, submodules, unsafe paths,
 and templates over 64 MiB compressed or 256 MiB expanded. The source license
 notice travels in the ZIP comment without adding files outside the template.
-The catalog retains its
-upstream provenance for Markdown links and adds `downloadUrl`, `sha256`, and
-`sizeBytes` to each template entry. Packaging also runs on a no-change source
-scan, so an existing snapshot can acquire these fields without advancing its pin.
+The catalog retains its upstream provenance for Markdown links and adds
+`downloadUrl`, `sha256`, and `sizeBytes` to each template entry.
+
+The scan compares Git tree IDs for selected templates and the root `LICENSE`.
+Content-only changes advance the pin and refresh the ZIPs without running the AI
+stages or altering reviewed metadata. Unrelated upstream changes keep the old
+pin. Packaging also runs on a no-change scan, so an existing snapshot can
+acquire the download fields without advancing its pin.
 
 The read-only artifact contains `sample-catalog.json` and `assets/*.zip`.
 It can also be generated locally with Git and Python 3.12:

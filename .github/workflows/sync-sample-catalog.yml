@@ -40,6 +40,7 @@ jobs:
     outputs:
       source_sha: ${{ steps.resolve-sha.outputs.sha }}
       has_changes: ${{ steps.scan.outputs.has_changes }}
+      has_membership_changes: ${{ steps.scan.outputs.has_membership_changes }}
       state_artifact: ${{ format('catalog-sync-scan-{0}-{1}', github.run_id, github.run_attempt) }}
     env:
       REPO_ROOT: ${{ github.workspace }}
@@ -102,7 +103,7 @@ jobs:
   metadata:
     name: 2. Generate template metadata
     needs: scan
-    if: ${{ needs.scan.outputs.has_changes == 'true' }}
+    if: ${{ needs.scan.outputs.has_membership_changes == 'true' }}
     uses: ./.github/workflows/catalog-sync-stage.yml
     with:
       stage: metadata
@@ -142,7 +143,7 @@ jobs:
   validate:
     name: 5. Package templates and validate catalog
     needs: [scan, details]
-    if: ${{ !cancelled() && (github.event_name == 'pull_request' || (needs.scan.result == 'success' && (needs.details.result == 'success' || needs.scan.outputs.has_changes == 'false'))) }}
+    if: ${{ !cancelled() && (github.event_name == 'pull_request' || (needs.scan.result == 'success' && (needs.scan.outputs.has_membership_changes == 'false' || needs.details.result == 'success'))) }}
     runs-on: ubuntu-latest
     outputs:
       has_changes: ${{ steps.diff.outputs.has_changes }}
@@ -170,11 +171,11 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Download completed Details state
+      - name: Download validated scan or Details state
         if: ${{ needs.scan.outputs.has_changes == 'true' }}
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: ${{ needs.details.outputs.state_artifact }}
+          name: ${{ needs.details.outputs.state_artifact || needs.scan.outputs.state_artifact }}
           path: ${{ runner.temp }}/catalog-sync
 
       - name: Write structurally validated candidate
@@ -425,7 +426,8 @@ jobs:
             - Valid Requirements are preserved unless factually inaccurate. Commas do not create extra values, and requiresModel=false does not imply model access is unnecessary. Variant-specific approval/recovery claims must be qualified; generated output describes one selected implementation.
             - Deletion-only membership changes also require Details review for surviving cards; removing a whole card does not.
             - New cards are created only when no compatible candidate fits; their Details and one primary Pattern are AI-generated for review.
-            - The catalog commitSha advances only when templates are added or removed. It also pins the implementations of surviving templates to that revision.
+            - The catalog commitSha advances when templates are added or removed, a selected template's tracked files change, or the packaged license changes.
+            - Source-only changes keep reviewed card and template metadata unchanged and skip all AI editorial stages.
             - Each template points to a versioned, flat-root ZIP of its pinned source, with SHA-256 and compressed size. Release assets are verified before this PR is opened.
             - Failed AI generation/review, incomplete audits, unknown README references, incomplete scans, or invalid grouping stop the job before PR creation. Verified source references do not replace human review of semantic accuracy.
             - CI ends after creating this Draft PR. Final scenario accuracy, natural wording and minimal Details changes are reviewed locally with the `review-sample-catalog` skill against the pinned source. Confirmed corrections are tested and committed to this PR branch only when authorized; no CI editorial correction, approval or merge is automated.

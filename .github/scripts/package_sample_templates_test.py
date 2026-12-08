@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 from pathlib import Path
 import stat
 import subprocess
@@ -9,6 +10,9 @@ from unittest.mock import patch
 import zipfile
 
 import package_sample_templates as pack
+
+
+GENERATOR = Path(__file__).resolve().with_name("generate_sample_catalog.mjs")
 
 
 class TemplateBundleTest(unittest.TestCase):
@@ -57,6 +61,112 @@ class TemplateBundleTest(unittest.TestCase):
             ],
             "cards": [{"templatePaths": [self.path, self.other_path]}],
         }
+
+    def tree(self, commit):
+        entries = []
+        for row in self.git("ls-tree", "-rtz", commit).decode().split("\0")[:-1]:
+            metadata, path = row.split("\t", 1)
+            mode, kind, sha = metadata.split()
+            entries.append({"path": path, "type": kind, "sha": sha, "mode": mode})
+        return {"tree": entries, "truncated": False}
+
+    def run_sync(self, stage, commit, *refs):
+        # Supply real Git objects at the API boundary; reject file fetches and model calls.
+        driver = r"""
+            const { generator, args, trees } = JSON.parse(process.argv[1]);
+            const { fileURLToPath } = await import('node:url');
+            process.argv = [process.execPath, fileURLToPath(generator), ...args];
+            globalThis.fetch = async url => {
+                const match = /^https:\/\/api\.github\.com\/repos\/microsoft-foundry\/foundry-samples\/git\/trees\/([a-f0-9]{40})\?recursive=1$/.exec(url);
+                if (!match || !trees[match[1]]) throw new Error(`Unexpected request: ${url}`);
+                return Response.json(trees[match[1]]);
+            };
+            await import(generator);
+        """
+        payload = {
+            "generator": GENERATOR.as_uri(),
+            "args": ["--sync", commit] if stage is None else ["--sync-stage", stage, commit],
+            "trees": {ref: self.tree(ref) for ref in refs},
+        }
+        env = {
+            **os.environ,
+            "REPO_ROOT": str(self.root),
+            "CATALOG_SYNC_STATE": str(self.root / "state.json"),
+            "GITHUB_OUTPUT": str(self.root / "outputs.txt"),
+            "GITHUB_TOKEN": "",
+            "SAMPLES_REPO_URL": pack.SOURCE_REPO + "/",
+            "AI_REFINE": "false",
+            "IGNORE_EXISTING": "false",
+        }
+        env.pop("GITHUB_STEP_SUMMARY", None)
+        result = subprocess.run(
+            ["node", "--input-type=module", "--eval", driver, json.dumps(payload)],
+            env=env, capture_output=True, text=True, timeout=15,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_content_only_sync_repackages_same_template_and_ignores_unrelated_changes(self):
+        path = "samples/python/hosted-agents/agent-framework/content-refresh"
+        readme = f"{path}/README.md"
+        self.write(f"{path}/azure.yaml", b"services:\n")
+        self.write(readme, b"Original pinned README\n")
+        self.git("add", ".")
+        baseline = self.commit_tree()
+        catalog = json.loads((GENERATOR.parents[2] / "samples" / "hosted-agent" / pack.CATALOG_NAME).read_bytes())
+        card = catalog["cards"][0]
+        template = next(entry for entry in catalog["templates"] if entry["path"] == card["templatePaths"][0])
+        template["path"] = path
+        card["templatePaths"] = [path]
+        catalog.update(commitSha=baseline, templates=[template], cards=[card])
+
+        output = self.root / "samples" / "hosted-agent" / pack.CATALOG_NAME
+        output.parent.mkdir(parents=True)
+        pack.package_catalog(catalog, self.root / "original", self.repo)
+        original_bytes = (self.root / "original" / pack.CATALOG_NAME).read_bytes()
+        output.write_bytes(original_bytes)
+        original_template = catalog["templates"][0].copy()
+
+        self.write("README.md", b"Changed repository README outside the template\n")
+        self.git("add", ".")
+        unrelated = self.commit_tree()
+        self.run_sync(None, unrelated, baseline, unrelated)
+        self.assertEqual(output.read_bytes(), original_bytes)
+
+        self.write(readme, b"Changed template README\n")
+        self.git("add", ".")
+        updated = self.commit_tree()
+        self.run_sync("scan", updated, baseline, updated)
+        self.assertEqual((self.root / "outputs.txt").read_text().splitlines(),
+                         ["has_changes=true", "has_membership_changes=false"])
+        self.run_sync("write", updated)
+        refreshed = pack.read_catalog(output)
+        self.assertEqual(refreshed["commitSha"], updated)
+        self.assertEqual(refreshed["cards"], catalog["cards"])
+        self.assertEqual(refreshed["dimensions"], catalog["dimensions"])
+        self.assertEqual(refreshed["templates"][0],
+                         {key: value for key, value in original_template.items()
+                          if key not in ("downloadUrl", "sha256", "sizeBytes")})
+        pack.package_catalog(refreshed, self.root / "refreshed", self.repo)
+        new_template = refreshed["templates"][0]
+        self.assertNotEqual(new_template["downloadUrl"], original_template["downloadUrl"])
+        self.assertNotEqual(new_template["sha256"], original_template["sha256"])
+        asset = self.root / "refreshed" / "assets" / new_template["downloadUrl"].rsplit("/", 1)[-1]
+        with zipfile.ZipFile(asset) as archive:
+            self.assertEqual(archive.read("README.md"), b"Changed template README\n")
+
+        prior = updated
+        changes = (
+            lambda: self.git("update-index", "--chmod=+x", readme),
+            lambda: (self.write("LICENSE", b"Updated root license\n"), self.git("add", "LICENSE")),
+            lambda: (self.write(f"{path}/extra.txt", b"New file\n"), self.git("add", f"{path}/extra.txt")),
+            lambda: self.git("rm", f"{path}/extra.txt"),
+        )
+        for change in changes:
+            change()
+            updated = self.commit_tree()
+            self.run_sync(None, updated, prior, updated)
+            self.assertEqual(pack.read_catalog(output)["commitSha"], updated)
+            prior = updated
 
     def test_flat_pinned_archives_and_catalog_metadata(self):
         self.write(f"{self.path}/README.md", b"Unpinned text\n")
