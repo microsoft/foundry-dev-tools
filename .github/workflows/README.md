@@ -27,7 +27,7 @@ code. CI scans a fixed source commit, generates template/card metadata, checks
 catalog invariants and regression tests, and creates a Draft PR. It does not run
 a post-publication editorial agent or append correction commits.
 
-Action version tags follow the existing workflow. No source code from the sample
+External actions are pinned to full commit SHAs. No source code from the sample
 bundle or data PR is executed. No approval or merge is automated.
 
 Card reuse and Details reviews may cite only the supplied sample paths and
