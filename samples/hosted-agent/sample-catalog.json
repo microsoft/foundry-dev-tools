@@ -1,7 +1,7 @@
 {
-    "commitSha": "41131c1cf192b455b22be28a3866089d149f4b9a",
+    "commitSha": "34a6cdbc803d7da90596064baec149593669a427",
     "repo": "https://github.com/microsoft-foundry/foundry-samples/",
-    "generatedAt": "2026-11-16T06:29:20Z",
+    "generatedAt": "2026-12-08T06:09:49Z",
     "dimensions": {
         "language": {
             "title": "Select a Language",
@@ -65,6 +65,10 @@
                 {
                     "id": "voice_conversation_engine",
                     "displayName": "Voice Conversation Engine"
+                },
+                {
+                    "id": "a2a",
+                    "displayName": "A2a"
                 }
             ]
         }
@@ -81,7 +85,10 @@
             "displayName": "Basic Hosted Agent",
             "description": "Minimal hosted agent that supports basic request/response and multi-turn conversations.",
             "path": "samples/python/hosted-agents/agent-framework/responses/01-basic",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/01-basic-47a848b05e403972.zip",
+            "sha256": "5000ab4d5b81d182686b5b997c01380fef694210aa575d1545ef1f43cd95125c",
+            "sizeBytes": 113978
         },
         {
             "language": "python",
@@ -90,7 +97,10 @@
             "displayName": "Event Stream Agent",
             "description": "Streams raw session events and supports multi-turn session resume across requests.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations/github-copilot",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/github-copilot-484219e5ebbc0257.zip",
+            "sha256": "27bf45240e65b449a6dbf007899fc5d43dd93029fc24632286e00eb16c6eb586",
+            "sizeBytes": 108405
         },
         {
             "language": "python",
@@ -99,7 +109,10 @@
             "displayName": "Tool-Enabled Chat Agent",
             "description": "Multi-turn chat agent with local time and calculator tools.",
             "path": "samples/python/hosted-agents/langgraph/responses/01-langgraph-chat",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/01-langgraph-chat-03d09e56f96639a7.zip",
+            "sha256": "64d460ab3a03fd62c6c5de843f60cafde6d17e5884bb7e9be9aba1046ca49398",
+            "sizeBytes": 172584
         },
         {
             "language": "python",
@@ -108,7 +121,10 @@
             "displayName": "MCP Toolbox ReAct Agent",
             "description": "Agent that uses a toolbox to call web_search and the Microsoft Learn MCP.",
             "path": "samples/python/hosted-agents/langgraph/responses/02-langgraph-toolbox",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/02-langgraph-toolbox-6b09e41b68798899.zip",
+            "sha256": "5d702cc24684d047115fe45d6c05a1a3d13f37c933036ab71be0639555b4b7ca",
+            "sizeBytes": 199674
         },
         {
             "language": "python",
@@ -117,7 +133,10 @@
             "displayName": "MCP Toolbox Integration",
             "description": "Agent that discovers and invokes tools from a Foundry Toolbox via MCP.",
             "path": "samples/python/hosted-agents/agent-framework/responses/04-foundry-toolbox",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/04-foundry-toolbox-b5d925daf3b59c7c.zip",
+            "sha256": "4151a132b719b8976d795bb045446773b29c740e531b515a4b9fdb4d08c0f9aa",
+            "sizeBytes": 124990
         },
         {
             "language": "python",
@@ -126,7 +145,10 @@
             "displayName": "Multi-Agent Workflow (Agent Framework)",
             "description": "Chained agents that write a slogan, perform legal review, and format the final output.",
             "path": "samples/python/hosted-agents/agent-framework/responses/05-workflows",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/05-workflows-bc905f559c4f740b.zip",
+            "sha256": "ba580b25a04d193a9bc15f4f22c613e78fb79cb3e1a81f9c8dc8b157bb316d95",
+            "sizeBytes": 114639
         },
         {
             "language": "python",
@@ -135,7 +157,10 @@
             "displayName": "Multi-Agent Workflow (LangGraph)",
             "description": "Sequential agents that write, legally review, and format a final message.",
             "path": "samples/python/hosted-agents/langgraph/responses/05-workflows",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/05-workflows-9256604a2d65099e.zip",
+            "sha256": "db702660d683893dd69eda934e03e0a9e67a6c9d2d326f982cb75b1a2411777e",
+            "sizeBytes": 173287
         },
         {
             "language": "python",
@@ -144,7 +169,10 @@
             "displayName": "Azure AI Search RAG",
             "description": "Agent that searches Azure AI Search and cites source documents in responses.",
             "path": "samples/python/hosted-agents/agent-framework/responses/11-azure-search-rag",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/11-azure-search-rag-b983a6c599849b30.zip",
+            "sha256": "a9f6815e25f48c523a1dc18125ef1f856381abe895c67a3d398c5f60127adb9f",
+            "sizeBytes": 122383
         },
         {
             "language": "python",
@@ -153,7 +181,10 @@
             "displayName": "Claude Streaming Agent",
             "description": "Agent that streams assistant text responses in real time.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations/claude-agent-sdk",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/claude-agent-sdk-ae2839ea07a32b06.zip",
+            "sha256": "5830f30a722a490fdeea0cdfb75c57d82fde5d1ae29ad63c32618df9929b7d40",
+            "sizeBytes": 127559
         },
         {
             "language": "python",
@@ -162,7 +193,10 @@
             "displayName": "Foundry Streaming Agent",
             "description": "Minimal hosted agent that streams model text deltas from a Foundry deployment.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/openai-agents-sdk",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/openai-agents-sdk-30e34b1deaf8d8d5.zip",
+            "sha256": "3b5699845fd0aefc3af46548446d206d582c1085388c3ce69fba8730aa9780e1",
+            "sizeBytes": 142641
         },
         {
             "language": "csharp",
@@ -171,7 +205,10 @@
             "displayName": "Delegation Caller",
             "description": "Caller agent that delegates questions to a remote specialist and summarizes the reply.",
             "path": "samples/csharp/hosted-agents/agent-framework/a2a/01-delegation/caller",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/caller-e2778c51e92553fc.zip",
+            "sha256": "504925f1fc23ca43d54dc922d1ffade57d8399c8d41fde80736b5c898a84c2ef",
+            "sizeBytes": 8548
         },
         {
             "language": "csharp",
@@ -180,7 +217,10 @@
             "displayName": "Math Executor Agent",
             "description": "Agent that answers arithmetic and math questions.",
             "path": "samples/csharp/hosted-agents/agent-framework/a2a/01-delegation/executor",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/executor-25ef3a940e6b14d3.zip",
+            "sha256": "d9a742f3e47df4bdfb73110beb9d583d9bf00ce534eddfe1a4cd2510d5635558",
+            "sizeBytes": 11383
         },
         {
             "language": "csharp",
@@ -189,7 +229,10 @@
             "displayName": "Foundry Skills Agent",
             "description": "Agent that loads behavioral guidelines from Foundry Skills at startup.",
             "path": "samples/csharp/hosted-agents/agent-framework/agent-skills",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/agent-skills-020b9b660bd93cd6.zip",
+            "sha256": "8f32aaa5194b623997d67716dced0182357771a2e5ffc16005a44000a3561f60",
+            "sizeBytes": 16673
         },
         {
             "language": "csharp",
@@ -198,7 +241,10 @@
             "displayName": "Azure Search RAG",
             "description": "Support agent that grounds answers using Azure AI Search retrieval.",
             "path": "samples/csharp/hosted-agents/agent-framework/azure-search-rag",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/azure-search-rag-216bddf3f10134a5.zip",
+            "sha256": "455f5f006de3f53a3409a3dfb89989396483a4b9eddea0587a8687ee58918f4a",
+            "sizeBytes": 12620
         },
         {
             "language": "csharp",
@@ -207,7 +253,10 @@
             "displayName": "Browser Automation",
             "description": "Automates browsing, web scraping, and form filling using a remote Chromium session with live view.",
             "path": "samples/csharp/hosted-agents/agent-framework/browser-automation",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/browser-automation-82d11e71a7ad30ae.zip",
+            "sha256": "b12a1e5b043e1f4ce9202d02762067f4dd83efab857b80dfe71e3d93bb7c9651",
+            "sizeBytes": 30895
         },
         {
             "language": "csharp",
@@ -216,7 +265,10 @@
             "displayName": "Egress Control",
             "description": "Agent that tests managed egress proxy policies by making outbound requests and returning status and headers.",
             "path": "samples/csharp/hosted-agents/agent-framework/egress-control",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/egress-control-ee2dc95f470e44b0.zip",
+            "sha256": "db0f3fdd9cba32763af57b2b3c56712096d4b9e4fdc42e0bee7318118997de59",
+            "sizeBytes": 31357
         },
         {
             "language": "csharp",
@@ -225,7 +277,10 @@
             "displayName": "Agent with File Tools",
             "description": "Agent that answers questions over bundled and session file sources using scoped file tools.",
             "path": "samples/csharp/hosted-agents/agent-framework/file-tools",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/file-tools-47e697867bdc8b99.zip",
+            "sha256": "c909ea0bc7d2edab94469d83b44a93edaecb0adb191de56a2a5966f057bde3b8",
+            "sizeBytes": 13195
         },
         {
             "language": "csharp",
@@ -234,7 +289,10 @@
             "displayName": "Foundry Memory RAG",
             "description": "Personal coach agent with persistent per-user memory and RAG-grounded responses.",
             "path": "samples/csharp/hosted-agents/agent-framework/foundry-memory-rag",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/foundry-memory-rag-3f1e2e2b85fcf997.zip",
+            "sha256": "4023b3b708f633d51b8428f3a2ebedbe1fc01fee3a69eafd6db8fa83199e198c",
+            "sizeBytes": 10150
         },
         {
             "language": "csharp",
@@ -243,7 +301,10 @@
             "displayName": "MCP Toolbox Skills",
             "description": "Agent that discovers and invokes skills from a Foundry Toolbox via MCP.",
             "path": "samples/csharp/hosted-agents/agent-framework/foundry-toolbox-mcp-skills",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/foundry-toolbox-mcp-skills-a4e1b12889a123c2.zip",
+            "sha256": "11901801c781bc1e6c411e5de72c0999170c9bbb04768033bf3b4c602eb2ae8e",
+            "sizeBytes": 10244
         },
         {
             "language": "csharp",
@@ -252,7 +313,10 @@
             "displayName": "Foundry MCP Toolbox (Platform-Managed)",
             "description": "Agent that uses a Foundry Toolbox's server-side tools through the MCP proxy.",
             "path": "samples/csharp/hosted-agents/agent-framework/foundry-toolbox-server-side",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/foundry-toolbox-server-side-8daf2642d1372443.zip",
+            "sha256": "70294e3e53bb2128ff469df1d47ce07b27548c3e6016cde48cd1556b45bdf8fd",
+            "sizeBytes": 10933
         },
         {
             "language": "csharp",
@@ -261,7 +325,10 @@
             "displayName": "Harness Data Processing",
             "description": "Hosts a data-processing harness that analyzes a bundled CSV and requires approval for file changes.",
             "path": "samples/csharp/hosted-agents/agent-framework/harness-data-processing",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/harness-data-processing-2d28f72af2b47e9d.zip",
+            "sha256": "27a48f2e9080591b45d31d2bda15f664e4f309aea091c053397735f7a65f96ac",
+            "sizeBytes": 14854
         },
         {
             "language": "csharp",
@@ -270,7 +337,10 @@
             "displayName": "Research Harness",
             "description": "Agent plans and runs a research workflow, browsing the web, tracking todos, and saving findings.",
             "path": "samples/csharp/hosted-agents/agent-framework/harness-research",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/harness-research-91e590dd4efec18d.zip",
+            "sha256": "c25e935e18da78af8b6a6445c68d51dd96c1c58e73b73c03adf3c918cd033026",
+            "sizeBytes": 23000
         },
         {
             "language": "csharp",
@@ -279,7 +349,10 @@
             "displayName": "Scaling Capabilities",
             "description": "Personal-finance agent with skills, a confined shell, CodeAct, and background research.",
             "path": "samples/csharp/hosted-agents/agent-framework/harness-scaling-capabilities",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/harness-scaling-capabilities-4d7a4f4ab7fdfe99.zip",
+            "sha256": "9d7825952bb63bde3dd051008029fe5bdcd1a5d34cbd1281414a50d3c9e1eb20",
+            "sizeBytes": 32623
         },
         {
             "language": "csharp",
@@ -288,7 +361,10 @@
             "displayName": "Hello World Agent",
             "description": "Minimal hosted agent that responds to simple text queries.",
             "path": "samples/csharp/hosted-agents/agent-framework/hello-world",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/hello-world-e9bb659ba4e1c2d3.zip",
+            "sha256": "6104d28e9ac10cf04f2419920231daac9acd5da325f082382803593e11a0c600",
+            "sizeBytes": 9174
         },
         {
             "language": "csharp",
@@ -297,7 +373,10 @@
             "displayName": "Echo Agent",
             "description": "Agent that echoes the request message back prefixed with Echo:",
             "path": "samples/csharp/hosted-agents/agent-framework/invocations-echo-agent",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/invocations-echo-agent-d2bfe870d62c626c.zip",
+            "sha256": "b7fc28510553351165e2a1973a04a7f6dd68865e68bcbb6e8196c0e82a11f017",
+            "sizeBytes": 9823
         },
         {
             "language": "csharp",
@@ -306,7 +385,10 @@
             "displayName": "Agent with Local Tools",
             "description": "Agent with local function tools for hotel search.",
             "path": "samples/csharp/hosted-agents/agent-framework/local-tools",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/local-tools-3d8d5c476fc7b2dc.zip",
+            "sha256": "b5f774e38504a146c423470b6892986e514b47a644235db4db340cbb6d9db441",
+            "sizeBytes": 8995
         },
         {
             "language": "csharp",
@@ -315,7 +397,10 @@
             "displayName": "MCP Documentation Tools",
             "description": "Agent that integrates client- and server-side tools for documentation search.",
             "path": "samples/csharp/hosted-agents/agent-framework/mcp-tools",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/mcp-tools-46548b8d22fba6e2.zip",
+            "sha256": "f23d572cf0183a5e575f5cd220b403026ed3e9bc4db5329106521b2114677e13",
+            "sizeBytes": 9510
         },
         {
             "language": "csharp",
@@ -324,7 +409,10 @@
             "displayName": "Observability Agent",
             "description": "Agent with built-in tracing, metrics, and logs for end-to-end observability.",
             "path": "samples/csharp/hosted-agents/agent-framework/observability",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/observability-2c1cc7ac14e5c993.zip",
+            "sha256": "59a11d95813ac0878ae4760e0a733f3d12728fbd156da1b5a47fc470d2723364",
+            "sizeBytes": 9238
         },
         {
             "language": "csharp",
@@ -333,7 +421,10 @@
             "displayName": "Simple Agent",
             "description": "Minimal hosted agent that routes input to a configured model and returns its reply.",
             "path": "samples/csharp/hosted-agents/agent-framework/simple-agent",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/simple-agent-c42313c36e6c1a3e.zip",
+            "sha256": "636f17e2ce672d2ba7425baf5207d8bf025b34240313d6aba6efe94381b59304",
+            "sizeBytes": 8203
         },
         {
             "language": "csharp",
@@ -342,7 +433,10 @@
             "displayName": "Teams Activity Agent",
             "description": "Agent that answers Teams and calendar questions and accepts file attachments.",
             "path": "samples/csharp/hosted-agents/agent-framework/teams-activity",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/teams-activity-c50b6c283c741fc1.zip",
+            "sha256": "1e8ac06195ba259d018f6ec7c679778fd32ed09ef82efd9e64614203a561fc4f",
+            "sizeBytes": 155912
         },
         {
             "language": "csharp",
@@ -351,7 +445,10 @@
             "displayName": "Text Search RAG",
             "description": "Support agent that grounds answers using text-search retrieval from a knowledge base.",
             "path": "samples/csharp/hosted-agents/agent-framework/text-search-rag",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/text-search-rag-0b5dd5a874fdd769.zip",
+            "sha256": "6adae5de1a69fad770378c67f0fb59b965923df747db471e9a21f45c25dc8466",
+            "sizeBytes": 9429
         },
         {
             "language": "csharp",
@@ -360,7 +457,10 @@
             "displayName": "Toolbox Auth Paths",
             "description": "Demonstrates how toolbox tools authenticate to upstream servers using different paths.",
             "path": "samples/csharp/hosted-agents/agent-framework/toolbox-auth-paths",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/toolbox-auth-paths-5c3eb5f526a67427.zip",
+            "sha256": "b34f205b4b13e6079622aa2b0e25646ce75ed273682fb75fc7143af338f6a752",
+            "sizeBytes": 11829
         },
         {
             "language": "csharp",
@@ -369,7 +469,10 @@
             "displayName": "Translation Workflow",
             "description": "Chains three translation agents English→French→Spanish→English and returns each translation.",
             "path": "samples/csharp/hosted-agents/agent-framework/workflows",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/workflows-46a31652e5515280.zip",
+            "sha256": "66ed5a4f1f1bbbb66c238b29112b358c40bb7155d6969df5b175604e42faee8e",
+            "sizeBytes": 8463
         },
         {
             "language": "csharp",
@@ -378,7 +481,10 @@
             "displayName": "Hello World Agent",
             "description": "Minimal agent that calls a model and returns the reply as an SSE event stream.",
             "path": "samples/csharp/hosted-agents/bring-your-own/invocations/HelloWorld",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/helloworld-5e22c7530f891421.zip",
+            "sha256": "83df57ce6a0cdf0008ab530312ec8c5b5b34069107ebd71e56a110aa5f27ffab",
+            "sizeBytes": 13185
         },
         {
             "language": "csharp",
@@ -387,7 +493,10 @@
             "displayName": "Human Approval Gate",
             "description": "Agent that generates proposals and pauses for human approval, revision, or rejection.",
             "path": "samples/csharp/hosted-agents/bring-your-own/invocations/human-in-the-loop",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/human-in-the-loop-c98f4b05a0ed8256.zip",
+            "sha256": "8b2ef4a40355b8e4b657a4ed04e32e77a0c2c104668a64d0b10f7b3ee75ee014",
+            "sizeBytes": 14654
         },
         {
             "language": "csharp",
@@ -396,7 +505,10 @@
             "displayName": "Note-Taking Agent",
             "description": "Agent that creates, retrieves, and stores session-persistent notes with real-time responses.",
             "path": "samples/csharp/hosted-agents/bring-your-own/invocations/notetaking-agent",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/notetaking-agent-9918943db5d29db1.zip",
+            "sha256": "91e4d27139186dd85083d89ca4bc93794aee7256475de45e4dcc7bc67a412a5c",
+            "sizeBytes": 12692
         },
         {
             "language": "csharp",
@@ -405,7 +517,10 @@
             "displayName": "Voice Live Hello World",
             "description": "Minimal real-time voice agent that bridges browser audio to a managed Voice Live session.",
             "path": "samples/csharp/hosted-agents/bring-your-own/invocations_ws/HelloWorld",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/helloworld-cb40e206f1085a8d.zip",
+            "sha256": "0d47b0efba656b97a129fdcbca60e9809f15ece8f5b585289d3f25d30a7b1183",
+            "sizeBytes": 31864
         },
         {
             "language": "csharp",
@@ -414,7 +529,10 @@
             "displayName": "Hello World Agent",
             "description": "Minimal hosted agent that calls a model and returns the reply.",
             "path": "samples/csharp/hosted-agents/bring-your-own/responses/HelloWorld",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/helloworld-043f60fede3157c9.zip",
+            "sha256": "eb96122ad7b2f833bee254c1fcbfe53d020b609dc07ea93d468395bdf9afbc4c",
+            "sizeBytes": 11456
         },
         {
             "language": "csharp",
@@ -423,7 +541,10 @@
             "displayName": "Background Agent",
             "description": "Background agent that streams multi-section research results and supports asynchronous processing.",
             "path": "samples/csharp/hosted-agents/bring-your-own/responses/background-agent",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/background-agent-96689a36976780f1.zip",
+            "sha256": "98cd821f5f5cf642f74ccc79d42c6d81b94a239a65b8efa2312a3b792104cf7f",
+            "sizeBytes": 10415
         },
         {
             "language": "csharp",
@@ -432,7 +553,10 @@
             "displayName": "Browser Automation Agent",
             "description": "Agent that runs Playwright CLI commands on a remote Chromium and streams a live view.",
             "path": "samples/csharp/hosted-agents/bring-your-own/responses/browser-automation",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/browser-automation-e0cbbc697f35a913.zip",
+            "sha256": "dcb2175e0ac31fafd9ecd6f57d69c3150bd20619253b351d21acd783f9e2b586",
+            "sizeBytes": 36205
         },
         {
             "language": "csharp",
@@ -441,7 +565,10 @@
             "displayName": "Env Vars Agent",
             "description": "Agent that exposes env vars injected from connections and returns kind-aware responses.",
             "path": "samples/csharp/hosted-agents/bring-your-own/responses/env-vars-agent",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/env-vars-agent-5a7274276d7b9ae5.zip",
+            "sha256": "fff76b270760a45a4ace52c6bfc7b2788406f13344cc84e84970908373541d5b",
+            "sizeBytes": 14578
         },
         {
             "language": "csharp",
@@ -450,7 +577,10 @@
             "displayName": "Note-Taking Agent",
             "description": "Agent that captures and retrieves session-persistent notes stored locally.",
             "path": "samples/csharp/hosted-agents/bring-your-own/responses/notetaking-agent",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/notetaking-agent-5f1103ee8e969db6.zip",
+            "sha256": "e0c16aba8c8485bc753c934a62a5a0ed02fa68beeb876d89eca35c97c3d56703",
+            "sizeBytes": 12135
         },
         {
             "language": "python",
@@ -459,7 +589,10 @@
             "displayName": "Delegating Caller",
             "description": "Agent that delegates user questions to a remote specialist and summarizes the reply.",
             "path": "samples/python/hosted-agents/agent-framework/a2a/01-delegation/caller",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/caller-997691e8574db52d.zip",
+            "sha256": "a0de766a8565daa715988afa54b0fe9ea504dab41ccb42675faaba5e167c9e0f",
+            "sizeBytes": 115259
         },
         {
             "language": "python",
@@ -468,7 +601,10 @@
             "displayName": "Math Expert",
             "description": "Agent that answers arithmetic and math questions for a caller.",
             "path": "samples/python/hosted-agents/agent-framework/a2a/01-delegation/executor",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/executor-93886aca1f5a0523.zip",
+            "sha256": "588029c4f8a69565f6f386d0d2acea0d4dbb71f77cfa78987b06955506756480",
+            "sizeBytes": 117256
         },
         {
             "language": "python",
@@ -477,7 +613,10 @@
             "displayName": "Session Management Agent",
             "description": "Agent that maintains per-session conversation history in memory.",
             "path": "samples/python/hosted-agents/agent-framework/invocations/01-basic",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/01-basic-ed7227de31297615.zip",
+            "sha256": "ce14fff4372509c87b4a03725d50d61e765f47d5ca8f51fdf31e2aa6cee8f140",
+            "sizeBytes": 114712
         },
         {
             "language": "python",
@@ -486,7 +625,10 @@
             "displayName": "Agent with Local Tools",
             "description": "Agent that provides local tools the model can invoke during conversations.",
             "path": "samples/python/hosted-agents/agent-framework/responses/02-tools",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/02-tools-961f3e946538191c.zip",
+            "sha256": "82f1eec38a4c45dde285c1e7fd969e555f77a0db1d52a43f8e523c6a987d64e6",
+            "sizeBytes": 114690
         },
         {
             "language": "python",
@@ -495,7 +637,10 @@
             "displayName": "File Tools Agent",
             "description": "Agent with local file tools and a code interpreter for inspecting and manipulating files.",
             "path": "samples/python/hosted-agents/agent-framework/responses/06-files",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/06-files-5d0161f56385699a.zip",
+            "sha256": "c1f0ba988928aa6304af9dc1d72f04e0c1cedfe85c1e338b4f6a146bb75601d3",
+            "sizeBytes": 268743
         },
         {
             "language": "python",
@@ -504,7 +649,10 @@
             "displayName": "Local Skills Provider",
             "description": "Agent that discovers and runs local file-based skills and generates a PDF travel guide.",
             "path": "samples/python/hosted-agents/agent-framework/responses/07-skills",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/07-skills-9d72243ee15374ec.zip",
+            "sha256": "c0cb966487fa28b934573a9d10389caa0f5e8af106c9bef16dd6bbfe77925355",
+            "sizeBytes": 111116
         },
         {
             "language": "python",
@@ -513,7 +661,10 @@
             "displayName": "Teams Activity Agent",
             "description": "Agent that interacts via Teams, handles file attachments, and answers calendar queries.",
             "path": "samples/python/hosted-agents/agent-framework/responses/07-teams-activity",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/07-teams-activity-13f74af8479bbe2c.zip",
+            "sha256": "394351cd4d32d6b9493ec4db5b397fb01b05a278af7f43111e198c898cf5b580",
+            "sizeBytes": 260910
         },
         {
             "language": "python",
@@ -522,7 +673,10 @@
             "displayName": "Agent Observability",
             "description": "Instrumented agent that captures telemetry, traces, metrics, and logs via env vars.",
             "path": "samples/python/hosted-agents/agent-framework/responses/08-observability",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/08-observability-338ba1071708a2a9.zip",
+            "sha256": "95be279e6cac2c235d0454e8f1e2d8c132c844ac81a62013d0fe2d0f27e1253d",
+            "sizeBytes": 115287
         },
         {
             "language": "python",
@@ -531,7 +685,10 @@
             "displayName": "Declarative Customer Support",
             "description": "Declarative multi-turn customer support workflow that triages and routes requests to agents.",
             "path": "samples/python/hosted-agents/agent-framework/responses/09-declarative-customer-support",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/09-declarative-customer-support-f4ade8e6022403ed.zip",
+            "sha256": "62194450ad16b9b809534e963ea46ea3b336119ea515365ea6b5fa47e06530b6",
+            "sizeBytes": 119464
         },
         {
             "language": "python",
@@ -540,7 +697,10 @@
             "displayName": "Per-Agent Azure Identity",
             "description": "Agent that accesses Blob Storage and Service Bus using a per-agent Microsoft Entra identity.",
             "path": "samples/python/hosted-agents/agent-framework/responses/10-downstream-azure",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/10-downstream-azure-b49cd2ba2fb89a0e.zip",
+            "sha256": "9cba748e73bf445195f1cf75929698a13004fdf10d7d437506f673c05bb17d06",
+            "sizeBytes": 120445
         },
         {
             "language": "python",
@@ -549,7 +709,10 @@
             "displayName": "Foundry Skills Agent",
             "description": "Agent that loads and applies behavioral guidelines from Foundry Skills.",
             "path": "samples/python/hosted-agents/agent-framework/responses/12-foundry-skills",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/12-foundry-skills-8b05c5400d743b63.zip",
+            "sha256": "8dfbb0ae0a946fab46043aeafb61753526725e9ccc944e97389aee87d314de77",
+            "sizeBytes": 118033
         },
         {
             "language": "python",
@@ -558,7 +721,10 @@
             "displayName": "Foundry Semantic Memory",
             "description": "Agent with persistent semantic memory backed by an Azure Foundry memory store.",
             "path": "samples/python/hosted-agents/agent-framework/responses/13-foundry-memory",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/13-foundry-memory-b155cd1f0627deaa.zip",
+            "sha256": "3ccdd7c78943c26bd36d16ad7ef3889993cb604ac86ba34104863b71b50d7656",
+            "sizeBytes": 117615
         },
         {
             "language": "python",
@@ -567,7 +733,10 @@
             "displayName": "Browser Automation Agent",
             "description": "Agent that controls a remote browser for browsing, scraping, and form filling.",
             "path": "samples/python/hosted-agents/agent-framework/responses/14-browser-automation-agent",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/14-browser-automation-agent-aa3fb9db8717ab49.zip",
+            "sha256": "2ce68b2ad37ff40c84bf76db0ac3cf2e3a3606b53512fadfede98fcd0b09cbac",
+            "sizeBytes": 218878
         },
         {
             "language": "python",
@@ -576,7 +745,10 @@
             "displayName": "Travel Request Approver",
             "description": "Agent that approves travel requests by checking policy, cost, and manager authorization.",
             "path": "samples/python/hosted-agents/agent-framework/responses/15-optimization-travel-approver",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/15-optimization-travel-approver-7c6b2e26aa088d9f.zip",
+            "sha256": "8d30e080ced4601eb36f9dc83f4aab6a9a4d85880a108733c80c8111cad1ba96",
+            "sizeBytes": 140951
         },
         {
             "language": "python",
@@ -585,7 +757,10 @@
             "displayName": "Content Safety Guardrail",
             "description": "Agent with a Responsible AI content safety guardrail to filter harmful prompts and responses.",
             "path": "samples/python/hosted-agents/agent-framework/responses/16-content-safety-guardrail",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/16-content-safety-guardrail-ba462261b4579bd6.zip",
+            "sha256": "423446d7bddcc0a71aa14eeb06e05b4ce3bbaec72d3a685452ad9c4306766a3e",
+            "sizeBytes": 115389
         },
         {
             "language": "python",
@@ -594,7 +769,10 @@
             "displayName": "Foundry IQ Knowledge Base",
             "description": "Agent that answers questions from a Foundry IQ knowledge base via a Foundry Toolbox.",
             "path": "samples/python/hosted-agents/agent-framework/responses/17-foundry-iq-toolbox",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/17-foundry-iq-toolbox-8c9d0d51e699b59e.zip",
+            "sha256": "d796acd3ae134fedc70d3dac3e5c9be65e77bfc5d3b7f7bb79f3001a2ceb310e",
+            "sizeBytes": 124271
         },
         {
             "language": "python",
@@ -603,7 +781,10 @@
             "displayName": "Egress Policy Tester",
             "description": "Agent that exercises egress proxy policies by making outbound requests and returning responses.",
             "path": "samples/python/hosted-agents/agent-framework/responses/18-egress-control",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/18-egress-control-f95dac9fd398f054.zip",
+            "sha256": "a29d950d890039bee6fa8051ebbffeea0b386e3ae6893a455728741c377e6333",
+            "sizeBytes": 180474
         },
         {
             "language": "python",
@@ -612,7 +793,10 @@
             "displayName": "Research Harness",
             "description": "Agent that plans research, tracks todos, searches the web, and saves sourced notes.",
             "path": "samples/python/hosted-agents/agent-framework/responses/19-harness-research",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/19-harness-research-e4873675cd48b811.zip",
+            "sha256": "e3540ae8fb05a6a14af205df9c8fdecccd850c582694cf2dc707f4a4f4cbe959",
+            "sizeBytes": 117548
         },
         {
             "language": "python",
@@ -621,7 +805,10 @@
             "displayName": "Harness Data Processing",
             "description": "Hosts a data-processing harness that analyzes a bundled CSV and requests approval before writes.",
             "path": "samples/python/hosted-agents/agent-framework/responses/20-harness-data-processing",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/20-harness-data-processing-b99800db5291c344.zip",
+            "sha256": "350cff8cf97e2b7d315e30ee75abfeb98f78a838a93290ed39ffd7019e9df71e",
+            "sizeBytes": 119049
         },
         {
             "language": "python",
@@ -630,7 +817,10 @@
             "displayName": "Harness Scaling Capabilities",
             "description": "Hosts a personal-finance harness agent with on-demand skills, a confined shell, and CodeAct.",
             "path": "samples/python/hosted-agents/agent-framework/responses/21-harness-scaling-capabilities",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/21-harness-scaling-capabilities-88bb2cdc87aa629b.zip",
+            "sha256": "571372fcf941326b353a4714b15d89afbc59e1686eb7ed41193566436c76033b",
+            "sizeBytes": 145115
         },
         {
             "language": "python",
@@ -639,7 +829,10 @@
             "displayName": "Foundry Toolbox MCP Skills",
             "description": "Discovers Agent Skills on a Foundry Toolbox via MCP and exposes them to the model.",
             "path": "samples/python/hosted-agents/agent-framework/responses/22-foundry-toolbox-mcp-skills",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/22-foundry-toolbox-mcp-skills-5033871e806f74ef.zip",
+            "sha256": "ff2b4ce17966710009b2b54078dc203c9a65850297ec13c9d089dfdfa66c02c6",
+            "sizeBytes": 156565
         },
         {
             "language": "python",
@@ -648,7 +841,10 @@
             "displayName": "Echo Agent",
             "description": "Agent that echoes incoming messages back to the sender.",
             "path": "samples/python/hosted-agents/bring-your-own/activity/echo",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/echo-fc3231d452df2c56.zip",
+            "sha256": "16cb75aa62575a86845677f60409e31226cb7894d5fb6142725b833624cf721e",
+            "sizeBytes": 10526
         },
         {
             "language": "python",
@@ -657,7 +853,10 @@
             "displayName": "GitHub Copilot",
             "description": "Conversational assistant using GitHub Copilot with to-do and shared-file reading tools.",
             "path": "samples/python/hosted-agents/bring-your-own/activity/github-copilot",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/github-copilot-0d1723092ce958a0.zip",
+            "sha256": "a6f8eb654a882c00486ffcdf70cb5cf4386a7c11d58663f4287755dc049c5489",
+            "sizeBytes": 30762
         },
         {
             "language": "python",
@@ -666,7 +865,10 @@
             "displayName": "Automatic UI Events",
             "description": "Agent that streams UI events and handles the full run lifecycle.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations/ag-ui",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/ag-ui-61da96d0ef45a942.zip",
+            "sha256": "614adbbfb11c86672c983722284bbf8b571200dc8c024622491c620b3c77712f",
+            "sizeBytes": 139499
         },
         {
             "language": "python",
@@ -675,7 +877,10 @@
             "displayName": "Diagnostic Agent",
             "description": "Agent that runs network probes and returns a structured reachability report.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations/diagnostic-agent",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/diagnostic-agent-7f56d50c90b478b2.zip",
+            "sha256": "e58095568a88dc732b72d893ccc47bcdaadddcf77fc3cbfa3d25188deed58f71",
+            "sizeBytes": 166677
         },
         {
             "language": "python",
@@ -684,7 +889,10 @@
             "displayName": "Event Grid Trigger",
             "description": "Agent triggered by Event Grid that summarizes uploaded blobs and writes JSON summaries.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations/event-grid-trigger",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/event-grid-trigger-c250deea91104151.zip",
+            "sha256": "b5d16471350b69bd724d34fb45039b3f50628f3bff226ddaa593e142fbf9c22a",
+            "sizeBytes": 116243
         },
         {
             "language": "python",
@@ -693,7 +901,10 @@
             "displayName": "Hello World Agent",
             "description": "Minimal agent that calls a Foundry model and streams the reply.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations/hello-world",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/hello-world-8b976d3256df5119.zip",
+            "sha256": "a29f6b4fae48841c353307077f9c95f574a97f7c853c8d13f2309ad8109fc7c1",
+            "sizeBytes": 113983
         },
         {
             "language": "python",
@@ -702,7 +913,10 @@
             "displayName": "Human in the Loop",
             "description": "Agent that generates proposals and pauses for human approval, revision, or rejection.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations/human-in-the-loop",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/human-in-the-loop-6d72d237c0c5ba9c.zip",
+            "sha256": "489a86598543f3f0b5ef97726629f7a6519ca2dd43d07fc8739ad6d47f0862c6",
+            "sizeBytes": 116407
         },
         {
             "language": "python",
@@ -711,7 +925,10 @@
             "displayName": "Tool-Enabled Multi-Turn Chat",
             "description": "Multi-turn conversational agent with conditional tool calling and session state.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations/langgraph-chat",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/langgraph-chat-31e40504d7bf2dc5.zip",
+            "sha256": "fe8ac08ca778aa30c81d1f5ab0fdd65039ffde5328cc8f5cd7513cf2748475cf",
+            "sizeBytes": 221775
         },
         {
             "language": "python",
@@ -720,7 +937,10 @@
             "displayName": "Note-Taking Agent",
             "description": "Note-taking agent that saves and retrieves per-session notes via session files.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations/notetaking-agent",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/notetaking-agent-3c05d9446c4f7c8f.zip",
+            "sha256": "861c9a53453bd7d4902742062e8e7bc7e3dd516c7684c83146a697030f98df11",
+            "sizeBytes": 114453
         },
         {
             "language": "python",
@@ -729,7 +949,10 @@
             "displayName": "Resilient Approval Gate",
             "description": "Long-running, crash-resilient agent that gates plans and irreversible actions on human approval.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations/resilient-approval-gate",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/resilient-approval-gate-53bff9fa229299cb.zip",
+            "sha256": "ad0d7a7fec3e65c4e295376902d2e35fb3fdb793399dcdd62a0008dc0ca0ee4a",
+            "sizeBytes": 121785
         },
         {
             "language": "python",
@@ -738,7 +961,10 @@
             "displayName": "Resilient Research",
             "description": "Long-running, crash-resilient research agent that checkpoints work and streams resumable progress.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations/resilient-research",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/resilient-research-2168e996907bd39a.zip",
+            "sha256": "463b2e9cf3fb6759b97fbc608a5888ea5425e9d58d11ef7750c6af7d5e64a4a5",
+            "sizeBytes": 127304
         },
         {
             "language": "python",
@@ -747,7 +973,10 @@
             "displayName": "MCP Tool Calling Agent",
             "description": "Agent that discovers toolbox tools via MCP and lets the model call them.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations/toolbox",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/toolbox-809beb7998f1e43f.zip",
+            "sha256": "88b86e7a5914a5c925124f2c020d3be15546a2dc25d620d46057b47a77c62a40",
+            "sizeBytes": 120075
         },
         {
             "language": "python",
@@ -756,7 +985,10 @@
             "displayName": "Voice Live Duplex Agent",
             "description": "Real-time voice agent with low-latency conversation and parallel background workers.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations_ws/duplex-live-agent",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/duplex-live-agent-d7f12eb86214bdae.zip",
+            "sha256": "92952fbc9197fa3d7e3ca6bd4ade8c6b7bc5c68b9bad0f75449b1d98d82d2b72",
+            "sizeBytes": 185298
         },
         {
             "language": "python",
@@ -765,7 +997,10 @@
             "displayName": "Voice Live Hello World",
             "description": "Real-time agent that forwards browser audio to Voice Live for STT and TTS.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations_ws/hello-world",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/hello-world-fcbd8905196a44e0.zip",
+            "sha256": "5802c6e186b7ca56ff7996776cd42a4d7ec6a2671ea6654820e71c18b583f519",
+            "sizeBytes": 144166
         },
         {
             "language": "python",
@@ -774,7 +1009,10 @@
             "displayName": "LiveKit Voice Agent",
             "description": "Voice agent that uses LiveKit to receive audio, transcribe, generate responses, and synthesize speech.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations_ws/livekit-server",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/livekit-server-5c0f7ba433470947.zip",
+            "sha256": "ea0c1b0dc900063b2bb36f6766dec70694a1300de469c5a3615350afc7d4a263",
+            "sizeBytes": 196698
         },
         {
             "language": "python",
@@ -783,7 +1021,10 @@
             "displayName": "Pipecat Real-Time Voice Agent (WebRTC)",
             "description": "Real-time voice agent hosted as a bring-your-own container with multi-agent pipeline.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations_ws/pipecat-webrtc",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/pipecat-webrtc-642835e6bd20fc78.zip",
+            "sha256": "6facb80202ba86e8af588345b9606c6f1efb16ce1dbddc463a1af72fa0d526a7",
+            "sizeBytes": 214280
         },
         {
             "language": "python",
@@ -792,7 +1033,10 @@
             "displayName": "Pipecat Real-Time Voice Agent (WebSocket)",
             "description": "Real-time voice agent that transcribes, routes to LLM sub-agents, and streams speech output.",
             "path": "samples/python/hosted-agents/bring-your-own/invocations_ws/pipecat-ws-server",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/pipecat-ws-server-4c39d5b63e1a81f9.zip",
+            "sha256": "83c89f39d92ae58ff3bdcf900f23ff57fa40a11541a13a3811f79e8a118484dc",
+            "sizeBytes": 1218144
         },
         {
             "language": "python",
@@ -801,7 +1045,10 @@
             "displayName": "Background Agent",
             "description": "Background agent that processes requests asynchronously and streams partial results.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/background-agent",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/background-agent-e909e6336609c6e8.zip",
+            "sha256": "200828f760ecaa9c6e540c285f1dc36c9706663cbc73bce7e3b3dc58f4422572",
+            "sizeBytes": 112120
         },
         {
             "language": "python",
@@ -810,7 +1057,10 @@
             "displayName": "MCP Toolbox Integration (BYO)",
             "description": "Agent that connects to a Foundry toolbox and discovers and invokes tools via MCP.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/bring-your-own-toolbox",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/bring-your-own-toolbox-4f6efa899bc22306.zip",
+            "sha256": "c75e0534c4c30637fcce4990064189fc0b59d794c22f9fef98f80086313c6774",
+            "sizeBytes": 121095
         },
         {
             "language": "python",
@@ -819,7 +1069,10 @@
             "displayName": "Browser Automation",
             "description": "Agent that automates browsers with lazy sessions, multi-session control, and on-demand skills.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/browser-automation",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/browser-automation-e90eb9f520b77d90.zip",
+            "sha256": "16d1e103f2f34485bdf4984e76700e8de5bb66bf966be9b3bf22839790a534dc",
+            "sizeBytes": 137607
         },
         {
             "language": "python",
@@ -828,7 +1081,10 @@
             "displayName": "Environment Variable Injection",
             "description": "Agent exposing a tool to return connection-backed env vars with kind-aware safety.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/env-vars-agent",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/env-vars-agent-a67049c056940af9.zip",
+            "sha256": "0697359ade159723298a557e76afb2142e72e1f8ca101ca0ea15227113943377",
+            "sizeBytes": 117122
         },
         {
             "language": "python",
@@ -837,7 +1093,10 @@
             "displayName": "Hello World Agent",
             "description": "Minimal hosted agent that calls a Foundry model and returns the reply.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/hello-world",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/hello-world-bc8b48368c75da33.zip",
+            "sha256": "d87e41196f72670eca08db535ec0ea706138939deac7e3dd0a81f92795c8ce0c",
+            "sizeBytes": 113201
         },
         {
             "language": "python",
@@ -846,7 +1105,10 @@
             "displayName": "Multi-Turn Chat",
             "description": "Conversational agent with server-side history and conditional tool calling.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/langgraph-chat",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/langgraph-chat-d896093d27795d68.zip",
+            "sha256": "9b15b9533f1c7079289e9bb232c58928761b165a9dc1956b030895968a8336fe",
+            "sizeBytes": 198522
         },
         {
             "language": "python",
@@ -855,7 +1117,10 @@
             "displayName": "MCP Toolbox Agent (LangGraph)",
             "description": "Agent that loads tools from a remote Foundry toolbox and responds to incoming requests.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/langgraph-toolbox",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/langgraph-toolbox-390eb1f2f42043b8.zip",
+            "sha256": "8742ffb7ea08b23a4749fdbe304f67b7806140f3063c661d9066f0e0cad7fefd",
+            "sizeBytes": 193077
         },
         {
             "language": "python",
@@ -864,7 +1129,10 @@
             "displayName": "MCP User-Identity OAuth Agent",
             "description": "Agent that uses a Foundry toolbox via MCP to access user-identity OAuth tools.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/langgraph-toolbox-user-identity",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/langgraph-toolbox-user-identity-34ce7ae1f7678b85.zip",
+            "sha256": "f5603e71f34f11ae3f4788633644635041b56adef85c9aeb873518052539f0c9",
+            "sizeBytes": 193319
         },
         {
             "language": "python",
@@ -873,7 +1141,10 @@
             "displayName": "Note-Taking Agent",
             "description": "Agent that saves and retrieves per-session notes with persistent session storage.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/notetaking-agent",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/notetaking-agent-a1707f54ec9d2d54.zip",
+            "sha256": "36775e88a0e737b7c27756138b4dabcabd68804eb00b882bb45300c47e900c3a",
+            "sizeBytes": 113921
         },
         {
             "language": "python",
@@ -882,7 +1153,10 @@
             "displayName": "Customer Support Agent",
             "description": "Customer support agent for consumer electronics handling inquiries and troubleshooting.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/optimization-customer-support",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/optimization-customer-support-6fcf72e29d5c2e73.zip",
+            "sha256": "7b55c3bd39c07449eda600c5ca2c1f35d31c47157e4c5086f6f51663d89394b5",
+            "sizeBytes": 125334
         },
         {
             "language": "python",
@@ -891,7 +1165,10 @@
             "displayName": "Agent Optimizer Hello World",
             "description": "Minimal agent demonstrating Agent Optimizer for response optimization.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/optimization-hello-world",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/optimization-hello-world-63626118aba3203a.zip",
+            "sha256": "7989eb471441fe2713a28cc2e0ede6908782ec74e5cf68dec4089afd9578e61b",
+            "sizeBytes": 119382
         },
         {
             "language": "python",
@@ -900,7 +1177,10 @@
             "displayName": "Resilient Steering",
             "description": "Crash-resilient, steerable agent for recoverable long-running responses.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/resilient-steering",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/resilient-steering-4e00802a49bbbc65.zip",
+            "sha256": "df32f459472077bdaf13af4461f9b93901fae98e9b06ca0931bc2e2a10f21c15",
+            "sizeBytes": 107896
         },
         {
             "language": "python",
@@ -909,7 +1189,10 @@
             "displayName": "Resilient Streaming",
             "description": "Streams multi-stage responses with checkpoints so interruptions resume without data loss.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/resilient-streaming",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/resilient-streaming-734753d23ea19e84.zip",
+            "sha256": "1b307e894b57d2dbb62ae3eefcee1ca41cf7c343af2ba954103bec043d5192c2",
+            "sizeBytes": 108761
         },
         {
             "language": "python",
@@ -918,7 +1201,10 @@
             "displayName": "Session Multiplexing",
             "description": "Agent showing multiple users sharing an agent session while isolating response chains.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/session-multiplexing",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/session-multiplexing-2f9cabc764e560dd.zip",
+            "sha256": "00054201c4b275e49126c03277b714edfc316a81e22bcdefd0b256cc918ccd6a",
+            "sizeBytes": 119564
         },
         {
             "language": "python",
@@ -927,7 +1213,10 @@
             "displayName": "uv Project Setup",
             "description": "Minimal agent that forwards user input to a Foundry model and returns model responses.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/uv-pyproject",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/uv-pyproject-ffd0ceb98d1bcb0d.zip",
+            "sha256": "9ee190e291860f2fb7dcb34992e339bbb0d0af68a5d2ee645cb82069184aeda4",
+            "sizeBytes": 90892
         },
         {
             "language": "python",
@@ -936,7 +1225,10 @@
             "displayName": "Foreground Background Agents",
             "description": "Router agent delegates long tasks to a background worker and manages task status.",
             "path": "samples/python/hosted-agents/bring-your-own/voicelive/foreground-background-agents-responses-voicelive",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/foreground-background-agents-responses-voicelive-f17aa2fda8ba347c.zip",
+            "sha256": "9d5fa06cef1b52de9a0c70b3f23dc288b2670695651f22afdf367ac875255c44",
+            "sizeBytes": 127820
         },
         {
             "language": "python",
@@ -945,7 +1237,10 @@
             "displayName": "Customer Support Handoff",
             "description": "Multi-agent customer support handoff optimized for voice-first interactions.",
             "path": "samples/python/hosted-agents/bring-your-own/voicelive/handoff-langgraph-responses-voicelive",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/handoff-langgraph-responses-voicelive-4384873dc8923ce9.zip",
+            "sha256": "f7cd1c97a7cec8c0afcc981ad94b51d1d6f123fb995167958b9978b0791a93d4",
+            "sizeBytes": 170297
         },
         {
             "language": "python",
@@ -954,7 +1249,10 @@
             "displayName": "Voice Live Invocations Agent",
             "description": "Agent that streams model audio transcriptions for real-time VoiceLive interactions.",
             "path": "samples/python/hosted-agents/bring-your-own/voicelive/hello-world-invocations-voicelive",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/hello-world-invocations-voicelive-20fa9db741845772.zip",
+            "sha256": "58afa1f4bf064c21d693b7f3c4ec087b3d686956957ac6fcb4a0d8b4d11be79c",
+            "sizeBytes": 116756
         },
         {
             "language": "python",
@@ -963,7 +1261,10 @@
             "displayName": "Hotel Booking Agent",
             "description": "Voice-enabled hotel booking agent with multi-turn state and UI actions.",
             "path": "samples/python/hosted-agents/bring-your-own/voicelive/hotel-booking-invocations-voicelive",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/hotel-booking-invocations-voicelive-b78d40221399b089.zip",
+            "sha256": "589ebb4aa145b6be6b0dbc362592c177d20845f796c714e815e4e8d41a729462",
+            "sizeBytes": 116421
         },
         {
             "language": "python",
@@ -972,7 +1273,10 @@
             "displayName": "A2A Caller",
             "description": "Concierge agent that delegates specialist questions to a remote A2A executor.",
             "path": "samples/python/hosted-agents/langgraph/a2a/a2a-caller",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/a2a-caller-6b915fb9925aff98.zip",
+            "sha256": "f7860c55ff3055036ac6d6b14d6685f237de947f4a32e627ecc9cb21b2d70d9f",
+            "sizeBytes": 160988
         },
         {
             "language": "python",
@@ -981,7 +1285,10 @@
             "displayName": "Math Expert Executor",
             "description": "Executor agent that answers arithmetic questions and exposes an incoming agent endpoint.",
             "path": "samples/python/hosted-agents/langgraph/a2a/a2a-executor",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/a2a-executor-5570744694fd5788.zip",
+            "sha256": "da3f39851c32a0d0e00f304b6d17a0462e26f6d4c98bbb14fbe88a9ce2830610",
+            "sizeBytes": 149360
         },
         {
             "language": "python",
@@ -990,7 +1297,10 @@
             "displayName": "Chat With Local Tools",
             "description": "Multi-turn chat agent with two local tools and per-session memory.",
             "path": "samples/python/hosted-agents/langgraph/invocations/01-langgraph-chat",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/01-langgraph-chat-b515b2f9764e515c.zip",
+            "sha256": "4836720eee0e14300a4f86cf8a14a06ad8b6ab1f84b5480e8b4c190cb9d332fd",
+            "sizeBytes": 172899
         },
         {
             "language": "python",
@@ -999,7 +1309,10 @@
             "displayName": "File Manipulation Agent",
             "description": "Agent that manipulates uploaded files using filesystem tools and a code interpreter.",
             "path": "samples/python/hosted-agents/langgraph/responses/06-files",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/06-files-389415eb4cc3e63a.zip",
+            "sha256": "d564533dfaf2851a967e07c381a6b673afc25d205610d1b7cd417ebdeeb90ec3",
+            "sizeBytes": 188528
         },
         {
             "language": "python",
@@ -1008,7 +1321,10 @@
             "displayName": "Human in the Loop",
             "description": "Agent that pauses for human review and supports approve, revise, or reject decisions.",
             "path": "samples/python/hosted-agents/langgraph/responses/07-human-in-the-loop",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/07-human-in-the-loop-4ac7a0a3d00cf7de.zip",
+            "sha256": "6dfd9e36d8aa268a6a0cac564dc5969815a20cd14019c948381e72fe6c8a4739",
+            "sizeBytes": 175573
         },
         {
             "language": "python",
@@ -1017,7 +1333,10 @@
             "displayName": "Automatic Tracing",
             "description": "Agent with automatic OpenTelemetry tracing across LLM calls, nodes, and tools.",
             "path": "samples/python/hosted-agents/langgraph/responses/08-observability",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/08-observability-6343102cd1535b1b.zip",
+            "sha256": "f99988b6e8325f21a738e37b49bfbdf026049b6ce307b7fd55f8e4c42e27459a",
+            "sizeBytes": 174713
         },
         {
             "language": "csharp",
@@ -1026,7 +1345,10 @@
             "displayName": "Resilient Workflow",
             "description": "Hosts a workflow that survives agent crashes and resumes pending tool calls after process restart.",
             "path": "samples/csharp/hosted-agents/agent-framework/resilient-workflow",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/resilient-workflow-2634a7f2f4cc835e.zip",
+            "sha256": "5b447e1cc22027c4320bd4676c7a90433c1641c1fecb8d9a0245638cedeab5ac",
+            "sizeBytes": 10211
         },
         {
             "language": "csharp",
@@ -1035,7 +1357,10 @@
             "displayName": "Steerable Workflow",
             "description": "Deterministic workflow that supports resilient background execution and steerable conversations.",
             "path": "samples/csharp/hosted-agents/agent-framework/steerable-workflow",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/steerable-workflow-59f9c5c89104d2b3.zip",
+            "sha256": "a494958c2cfb9d6205265995276f191d110e73c64bd91f298aac70935a6e8bdd",
+            "sizeBytes": 9925
         },
         {
             "language": "csharp",
@@ -1044,7 +1369,10 @@
             "displayName": "Steerable Conversations",
             "description": "Hosts an agent that queues new inputs to steer ongoing persisted conversations.",
             "path": "samples/csharp/hosted-agents/agent-framework/steering",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/steering-369562b2df98c7be.zip",
+            "sha256": "6b49c319d1bfb846b7bb2ae8be96895bb916248e16069781eda23bef1aee1546",
+            "sizeBytes": 7436
         },
         {
             "language": "python",
@@ -1053,7 +1381,10 @@
             "displayName": "VoiceLive Copilot Integration",
             "description": "Voice-friendly agent that streams assistant text and tool-status messages for VoiceLive synthesis.",
             "path": "samples/python/hosted-agents/bring-your-own/voicelive/github-copilot-responses-voicelive",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/github-copilot-responses-voicelive-f15aee2c6ab385b8.zip",
+            "sha256": "8ae004129244749eaed320a2ada9e9138e609d8805f8cf036a40f4357918b8b5",
+            "sizeBytes": 99219
         },
         {
             "language": "python",
@@ -1062,7 +1393,10 @@
             "displayName": "Resilient Agent",
             "description": "Agent that preserves workflow state across restarts and supports background execution and recovery.",
             "path": "samples/python/hosted-agents/langgraph/invocations/02-resilient",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/02-resilient-af6679ff9af9dec7.zip",
+            "sha256": "a8be0eeda59d1b05b17df1b2417865b9fea32d463770f5d585702b0b44c7014b",
+            "sizeBytes": 273371
         },
         {
             "language": "python",
@@ -1071,7 +1405,10 @@
             "displayName": "Config-Driven Hosting",
             "description": "Hosts an agent with session persistence via Foundry checkpointing and a config entrypoint.",
             "path": "samples/python/hosted-agents/langgraph/invocations/03-run",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/03-run-1f2b5924029226fb.zip",
+            "sha256": "ea303eb1befa82dad156f4f941336a5fcc3482cd2a109b2837b1e6190dec11c4",
+            "sizeBytes": 177647
         },
         {
             "language": "python",
@@ -1080,7 +1417,10 @@
             "displayName": "Location Aware Host",
             "description": "Location-aware agent that reads client locale and location messages to tailor responses.",
             "path": "samples/python/hosted-agents/langgraph/invocations/04-custom-host",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/04-custom-host-b58be9f938c61ee4.zip",
+            "sha256": "8093aee4d7f6fd5d19d3efee1547323564f350ff13ac5367b0ce30bab1297d98",
+            "sizeBytes": 179552
         },
         {
             "language": "python",
@@ -1089,7 +1429,10 @@
             "displayName": "User Identity Toolbox",
             "description": "Agent that loads toolbox tools using per-user identity for mail, calendar, and GitHub.",
             "path": "samples/python/hosted-agents/langgraph/responses/03-langgraph-toolbox-user-identity",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/03-langgraph-toolbox-user-identity-5abad44f7f8a0306.zip",
+            "sha256": "c509d1cfacbf000141c117e80715c020780563e5ba63f2c94764210efce543ee",
+            "sizeBytes": 164857
         },
         {
             "language": "python",
@@ -1098,7 +1441,10 @@
             "displayName": "Resilient Recovery",
             "description": "Durable agent that preserves conversation state and resumes interrupted turns after restarts.",
             "path": "samples/python/hosted-agents/langgraph/responses/09-resilient",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/09-resilient-662f001e5665aaec.zip",
+            "sha256": "55039923a002c408f291eca1af5fb66a02aea521c7816f207a8f73906e885b7a",
+            "sizeBytes": 272111
         },
         {
             "language": "python",
@@ -1107,7 +1453,10 @@
             "displayName": "Config-Driven Hosting",
             "description": "Expose an exported agent graph as a hosted endpoint.",
             "path": "samples/python/hosted-agents/langgraph/responses/10-run",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/10-run-b82685bcac0ca3c6.zip",
+            "sha256": "9c303481bf58bf1dc453933404cbe536a95320b6ea777fe57e4d611798f71125",
+            "sizeBytes": 177127
         },
         {
             "language": "python",
@@ -1116,7 +1465,10 @@
             "displayName": "Deep Research Agent",
             "description": "Coordinator that delegates subagents, aggregates citations, and produces a final report.",
             "path": "samples/python/hosted-agents/langgraph/responses/11-deep-agents",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/11-deep-agents-06ee38207a7b2850.zip",
+            "sha256": "5d71fbea7ca88ef26bdb321dda1e600b30a3c065d3147d3538c4f8633d93da32",
+            "sizeBytes": 183255
         },
         {
             "language": "python",
@@ -1125,7 +1477,10 @@
             "displayName": "Location-Aware Host",
             "description": "Uses custom location messages and client locale headers to tailor replies and units.",
             "path": "samples/python/hosted-agents/langgraph/responses/12-custom-host",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/12-custom-host-58efad0d3852cfb0.zip",
+            "sha256": "954f93d6ca9193737f8d5c4aa76790a5e02ec5cb58e0ef2436b05f4b6e53e4c8",
+            "sizeBytes": 179572
         },
         {
             "language": "python",
@@ -1134,7 +1489,10 @@
             "displayName": "Custom State Stores",
             "description": "Agent that uses custom persistence stores for conversation chains and response records.",
             "path": "samples/python/hosted-agents/langgraph/responses/13-custom-store",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/13-custom-store-aeb55d9c30b2a79d.zip",
+            "sha256": "c88c9390e837eb0bddfb18af0708965f379a18561613a803f92330f4b31e5ab1",
+            "sizeBytes": 165153
         },
         {
             "language": "csharp",
@@ -1143,7 +1501,10 @@
             "displayName": "OpenAI Computer Tool",
             "description": "Hosted agent that uses the computer tool to control a virtual desktop inside the container.",
             "path": "samples/csharp/hosted-agents/bring-your-own/responses/openai-computer-tool",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/openai-computer-tool-3d5f72e250d0ef91.zip",
+            "sha256": "17420cdaeb0a2c83ec8c7f41a2b5552cd3eaae882e2cd62a422c6dc25ea9fde5",
+            "sizeBytes": 20629
         },
         {
             "language": "python",
@@ -1152,7 +1513,10 @@
             "displayName": "Content Safety Guardrail",
             "description": "Agent with a Responsible AI content safety guardrail that screens both incoming prompts and outgoing responses.",
             "path": "samples/python/hosted-agents/agent-framework/invocations/02-content-safety-guardrail",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/02-content-safety-guardrail-6ad2a8832f8aafed.zip",
+            "sha256": "c5cc60baf99aa2705d216337624e2c1b72a7322c66a6cbec770cf28bad9dbc93",
+            "sizeBytes": 129344
         },
         {
             "language": "python",
@@ -1161,7 +1525,10 @@
             "displayName": "Resilient Workflow",
             "description": "Workflow that recovers a stored background response after a crash and continues it from durable checkpoint state.",
             "path": "samples/python/hosted-agents/agent-framework/responses/23-resilient-workflow",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/23-resilient-workflow-79b55ed0c9595e4b.zip",
+            "sha256": "58d5be41f4e88f863514a21e334e2576acf1e91dceb77a9b7e34fdd97b790512",
+            "sizeBytes": 128478
         },
         {
             "language": "python",
@@ -1170,7 +1537,10 @@
             "displayName": "Conversation Steering",
             "description": "Agent that accepts a second stored background request on an active conversation instead of rejecting it.",
             "path": "samples/python/hosted-agents/agent-framework/responses/24-steering",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/24-steering-f6bbad056d1aab5f.zip",
+            "sha256": "ad9b86a099b58627d0c042ccd5e1f25dcf8747df2243eb739bfbcc4af7a15799",
+            "sizeBytes": 126392
         },
         {
             "language": "python",
@@ -1179,7 +1549,10 @@
             "displayName": "Claude Toolbox",
             "description": "Agent that runs Claude through Foundry and discovers tools from an existing toolbox.",
             "path": "samples/python/hosted-agents/agent-framework/responses/25-claude-foundry-toolbox",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/25-claude-foundry-toolbox-82b86a3924d52d5f.zip",
+            "sha256": "7011357f88563aec70856787aa86f8b9881d1256ae83ccfa11c16dd707d63003",
+            "sizeBytes": 128106
         },
         {
             "language": "python",
@@ -1188,7 +1561,10 @@
             "displayName": "OpenAI Computer Tool",
             "description": "Hosted agent that uses the computer tool to drive a virtual desktop and paint a colored smiley.",
             "path": "samples/python/hosted-agents/bring-your-own/responses/openai-computer-tool",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/openai-computer-tool-1e112fcfb9f94aa1.zip",
+            "sha256": "f57752b7e6a96c65cc12484cd40d8567f258e30a0aac92af3c636abfdb99822d",
+            "sizeBytes": 135713
         },
         {
             "language": "python",
@@ -1197,7 +1573,10 @@
             "displayName": "Agent Middleware",
             "description": "Agent with built-in tool approval and a custom pre-model check, hosted on Microsoft Foundry. The email tool is simulated, so no real email is sent.",
             "path": "samples/python/hosted-agents/langgraph/responses/14-middleware",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/14-middleware-7b5935f7f4641144.zip",
+            "sha256": "73dfabcf956642934d68513eee4874f301ead4b120d512c0f50ba8b2e6eafc9e",
+            "sizeBytes": 194421
         },
         {
             "language": "csharp",
@@ -1206,7 +1585,10 @@
             "displayName": "Echo Agent",
             "description": "Minimal agent that echoes nonblank messages and welcomes new members. No model is required.",
             "path": "samples/csharp/hosted-agents/bring-your-own/activity/echo",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/echo-6e09c236a1c1916f.zip",
+            "sha256": "5f2df60bf7fd8e5969bed15c0046f7f911dc788830977d16d4cf60975a325bde",
+            "sizeBytes": 7645
         },
         {
             "language": "csharp",
@@ -1215,7 +1597,10 @@
             "displayName": "GitHub Copilot",
             "description": "Personal assistant with task tools, streaming responses, interactive task cards, and file handling.",
             "path": "samples/csharp/hosted-agents/bring-your-own/activity/github-copilot",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/github-copilot-63a606cde57d7010.zip",
+            "sha256": "67eec022d1683c6644d5bbe9e70cccf466bc2d436732ddd20eb36854c56d8839",
+            "sizeBytes": 20184
         },
         {
             "language": "csharp",
@@ -1224,7 +1609,10 @@
             "displayName": "Adapter Mode",
             "description": "Voice-enabled echo agent that routes Bridge messages through an adapter and keeps the original handler unchanged.",
             "path": "samples/csharp/hosted-agents/bring-your-own/conversation_engine/adapter_mode",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/adapter_mode-6b0e93f1a01c8c12.zip",
+            "sha256": "24460f401377a97fead823401999ba7f61ab0a84cace697ac49d6e0bcf3dc3c7",
+            "sizeBytes": 58469
         },
         {
             "language": "csharp",
@@ -1233,7 +1621,10 @@
             "displayName": "Voice Story Playback",
             "description": "Hosted agent that streams a fixed children’s story through managed voice playback while keeping session state. No model client, prompt, or LLM call is involved.",
             "path": "samples/csharp/hosted-agents/bring-your-own/conversation_engine/basic",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/basic-afdb926603418b1a.zip",
+            "sha256": "3b2085380e0bac2e9ef2b71181690a7040534e690a812e356c8e30262d22b11b",
+            "sizeBytes": 45530
         },
         {
             "language": "python",
@@ -1242,7 +1633,10 @@
             "displayName": "Custom Store",
             "description": "Replaces the built-in hosting storage with Redis-backed stores for transcripts, agent sessions, checkpoints, and function approvals.",
             "path": "samples/python/hosted-agents/agent-framework/responses/26-custom-store",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/26-custom-store-7a01c1719d86e5a1.zip",
+            "sha256": "3d841a96416cac488dd126f6fadd04ba11e572beac6f7a0c8a873b7a72559802",
+            "sizeBytes": 161439
         },
         {
             "language": "python",
@@ -1251,7 +1645,10 @@
             "displayName": "Adapter Mode",
             "description": "Hosted agent that adds voice to a streaming Echo agent through an adapter, keeping the business handler separate from Bridge state management.",
             "path": "samples/python/hosted-agents/bring-your-own/conversation_engine/adapter_mode",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/adapter_mode-f760413250f7bfcf.zip",
+            "sha256": "e03d4991e8eb21ccc7de007231263889ae37bf7dfb0900a0dd832af86fcc0abf",
+            "sizeBytes": 143442
         },
         {
             "language": "python",
@@ -1260,7 +1657,10 @@
             "displayName": "Word-by-Word Story",
             "description": "Streams the same fixed thirty-word children’s story one word at a time, and returns structured JSON input unchanged without speech.",
             "path": "samples/python/hosted-agents/bring-your-own/conversation_engine/basic",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/basic-ff09c07704d8ebe2.zip",
+            "sha256": "9fbb06b29567cc2e2093c71b0f0d1d701a64c0d7c67298939402acc39f9c1cb3",
+            "sizeBytes": 135162
         },
         {
             "language": "python",
@@ -1269,7 +1669,10 @@
             "displayName": "Foreground Background Conversation",
             "description": "Voice conversation engine with a foreground router for live interaction and a background worker that continues the conversation behind the scenes.",
             "path": "samples/python/hosted-agents/bring-your-own/conversation_engine/foreground_background",
-            "requiresModel": true
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/foreground_background-e209b50ba0aa07bb.zip",
+            "sha256": "1d157993080277f8961e6c4f07b08a960c0cec25b3c0a97ce2af8eb6b171248b",
+            "sizeBytes": 186805
         },
         {
             "language": "python",
@@ -1278,7 +1681,10 @@
             "displayName": "Voice Live Bridge",
             "description": "Server that streams a fixed thirty-word children's story word by word for each valid user message.",
             "path": "samples/python/hosted-agents/bring-your-own/conversation_engine/langchain",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/langchain-0e403f17b061ffad.zip",
+            "sha256": "5a306d64ca33468fe621df4ddb1cf7b9be29e3a24e00162203211b7918cd5d91",
+            "sizeBytes": 131808
         },
         {
             "language": "python",
@@ -1287,7 +1693,10 @@
             "displayName": "Fixed Story Stream",
             "description": "Agent that streams the same thirty-word children's story word by word in response to each user message.",
             "path": "samples/python/hosted-agents/bring-your-own/conversation_engine/langgraph",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/langgraph-36b665602adfb98e.zip",
+            "sha256": "e5bc063d0147b10fbaac8a71cd60baa43bd236d80784d162fd9643def85d093a",
+            "sizeBytes": 131807
         },
         {
             "language": "python",
@@ -1296,7 +1705,46 @@
             "displayName": "Branching Memory",
             "description": "Checkpointed agent that branches from earlier responses to demonstrate rewind, continuation, and regeneration with remembered state.",
             "path": "samples/python/hosted-agents/langgraph/responses/15-branching",
-            "requiresModel": false
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/15-branching-3e384c82a740f6a1.zip",
+            "sha256": "55e3d3fb126bb40c4bb9a7da6e896493ac2059e49f40959a674d5430b0838aaa",
+            "sizeBytes": 184847
+        },
+        {
+            "language": "python",
+            "framework": "bring-your-own",
+            "protocol": "a2a",
+            "displayName": "Echo Agent",
+            "description": "Minimal agent that echoes back the submitted text as a completed task artifact.",
+            "path": "samples/python/hosted-agents/bring-your-own/a2a/echo",
+            "requiresModel": false,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/echo-e5b28a070f43616b.zip",
+            "sha256": "aff01ae4f265a268599f5853bc22353a8cca5efca1079bbb2253a677edd4b013",
+            "sizeBytes": 140162
+        },
+        {
+            "language": "python",
+            "framework": "bring-your-own",
+            "protocol": "a2a",
+            "displayName": "Travel Planner Web Search",
+            "description": "Collaborative travel planner that researches flights and hotels from the public web, saves cited findings and trip context, and keeps each user’s plan isolated. This is research only, not a booking engine or guaranteed live-price search.",
+            "path": "samples/python/hosted-agents/bring-your-own/a2a/travel-planner-web-search",
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/travel-planner-web-search-c90cb36bcf8dcd56.zip",
+            "sha256": "61556e411c24ba33eda1c824f16ca1ba9f73726d2e9a05d0fa13f451b2f75384",
+            "sizeBytes": 453181
+        },
+        {
+            "language": "python",
+            "framework": "bring-your-own",
+            "protocol": "responses",
+            "displayName": "Memory Snapshot Hooks",
+            "description": "Support knowledge agent that warms a knowledge index before snapshot and safely releases and restores application-owned resources around session restore.",
+            "path": "samples/python/hosted-agents/bring-your-own/responses/memory-snapshot-hooks",
+            "requiresModel": true,
+            "downloadUrl": "https://github.com/microsoft/foundry-dev-tools/releases/download/hosted-agent-templates-34a6cdbc803d-ed56cf49a3414996/memory-snapshot-hooks-d3ba2b192ecc5166.zip",
+            "sha256": "6a5d64b30a58d55b4137777d25a172eb49b965c6243fd2ed15add41adfdfc4d5",
+            "sizeBytes": 142365
         }
     ],
     "patterns": [
@@ -1495,17 +1943,18 @@
             "title": "Delegate to a remote specialist",
             "categoryId": "multi-agent-orchestration",
             "details": {
-                "summary": "Send questions to an A2A math agent through a Toolbox and summarize its answers.",
-                "whatItDoes": "Discovers a specialist through a Foundry Toolbox and forwards suitable questions over A2A. Tool execution is client-side or platform-managed, depending on the implementation.",
+                "summary": "Send questions to a remote specialist through a Toolbox and summarize its answers.",
+                "whatItDoes": "Discovers a specialist through a Foundry Toolbox and forwards suitable questions over A2A. Tool execution is client-side or platform-managed, depending on the implementation, and some implementations load toolbox tools from a remote A2A agent card at runtime.",
                 "whyUseIt": "Connect independently hosted agents while keeping the user-facing conversation in a caller agent.",
-                "exampleScenario": "Ask the concierge to multiply 15 by 23 and receive the remote specialist's result.",
-                "bestFit": "Teams prototyping cross-agent delegation with Agent Framework or LangGraph.",
+                "exampleScenario": "Ask the concierge to multiply 15 by 23 or handle another delegated question and receive the remote specialist's result.",
+                "bestFit": "Teams prototyping cross-agent delegation with Agent Framework, LangGraph or Copilot SDK.",
                 "capabilities": [
                     "Discovers delegation tools",
                     "Calls a remote A2A specialist",
-                    "Summarizes the returned answer"
+                    "Summarizes the returned answer",
+                    "Loads tools from agent cards"
                 ],
-                "whatItGenerates": "A caller project and connection configuration for the chosen framework. The executor remains a separate deployment.",
+                "whatItGenerates": "A caller project and connection configuration for the chosen framework. The executor remains a separate deployment, and some implementations add planner-side web-search configuration.",
                 "requirements": [
                     "Model deployment, Toolbox, A2A executor"
                 ]
@@ -1513,7 +1962,8 @@
             "templatePaths": [
                 "samples/csharp/hosted-agents/agent-framework/a2a/01-delegation/caller",
                 "samples/python/hosted-agents/agent-framework/a2a/01-delegation/caller",
-                "samples/python/hosted-agents/langgraph/a2a/a2a-caller"
+                "samples/python/hosted-agents/langgraph/a2a/a2a-caller",
+                "samples/python/hosted-agents/bring-your-own/a2a/travel-planner-web-search"
             ]
         },
         {
@@ -2859,6 +3309,57 @@
             },
             "templatePaths": [
                 "samples/python/hosted-agents/langgraph/responses/15-branching"
+            ]
+        },
+        {
+            "id": "a2a-echo-agent",
+            "title": "Test with an echo agent",
+            "categoryId": "just-the-basics",
+            "details": {
+                "summary": "Return incoming text as a completed A2A task artifact without calling a model.",
+                "whatItDoes": "Accepts an A2A message, creates a completed Task, and stores the echoed text as the artifact. The sample uses the native A2A host and task storage; locally tasks stay in memory by default, while hosted tasks use the adapter's Foundry task store.",
+                "whyUseIt": "Validate the A2A request, task, and retrieval flow with the smallest possible hosted-agent implementation.",
+                "exampleScenario": "Send hello and verify the completed task contains artifact text exactly Echo: hello.",
+                "bestFit": "Developers testing native A2A hosting and task storage with a minimal echo behavior.",
+                "capabilities": [
+                    "Receives A2A messages",
+                    "Creates a completed task",
+                    "Stores the echoed text as an artifact",
+                    "Retrieves saved tasks through the host storage layer"
+                ],
+                "whatItGenerates": "A Python native A2A echo agent with hosting configuration and sample request files. The echo behavior is deterministic and does not use an LLM, Toolbox, or custom application state store.",
+                "requirements": [
+                    "Python 3.13, uv"
+                ]
+            },
+            "templatePaths": [
+                "samples/python/hosted-agents/bring-your-own/a2a/echo"
+            ]
+        },
+        {
+            "id": "memory-snapshot-hooks",
+            "title": "Memory Snapshot Hooks",
+            "categoryId": "knowledge-rag-memory",
+            "details": {
+                "summary": "Warm application-owned resources before snapshot and restore them safely after session restore.",
+                "whatItDoes": "Implements hosted-agent before-snapshot and after-restore hooks around application-owned state, including a preloaded knowledge index, client teardown, and client rebuild. It keeps the lifecycle logic idempotent and retry-safe and shows how to surface hook telemetry.",
+                "whyUseIt": "Use it to explore memory-snapshot lifecycle handling for hosted agents without assuming whole-process freshness or real integration behavior.",
+                "exampleScenario": "A support knowledge agent loads its index during warm-up, releases model clients before snapshot, then reseeds and rebuilds them after restore before answering requests.",
+                "bestFit": "Developers validating memory-snapshot hooks for application-owned resources in a Responses hosted agent.",
+                "capabilities": [
+                    "Warms application-owned state before snapshot",
+                    "Releases clients before capture",
+                    "Rebuilds clients after restore",
+                    "Keeps hooks retry-safe",
+                    "Emits hook telemetry"
+                ],
+                "whatItGenerates": "A Python Responses hosted-agent sample with memory-snapshot hook wiring, local warm-up, readiness handling, and restore-time resource management. The implementation demonstrates snapshot behavior rather than a real external knowledge or model service integration.",
+                "requirements": [
+                    "Python 3.13, uv"
+                ]
+            },
+            "templatePaths": [
+                "samples/python/hosted-agents/bring-your-own/responses/memory-snapshot-hooks"
             ]
         }
     ]
