@@ -1,10 +1,10 @@
 # Catalog sync trust model
 
-The catalog workflow is invoked by maintainers through `workflow_dispatch` and
-uses the repository's existing shared Repository secrets. This preserves the
-credential model used by the catalog workflow before the staged implementation.
-The generation helper is called explicitly with only its three model secrets;
-it does not use `secrets: inherit`.
+Maintainers invoke catalog generation through `workflow_dispatch` using the
+repository's existing shared secrets. The generation helper is called explicitly
+with only its three model secrets; it does not use `secrets: inherit`. Pull
+requests affecting the channel catalog or its tooling only package and validate
+the pinned snapshot with read-only access and no repository secrets.
 
 ## Trusted execution
 
@@ -12,7 +12,7 @@ it does not use `secrets: inherit`.
 People authorized to edit and dispatch repository workflows are trusted to use
 the configured credentials. Maintainers must inspect the selected workflow ref
 before dispatching it; do not run unreviewed external workflow or script changes
-with these credentials. The entry workflow does not use a pull-request trigger.
+with these credentials. PR validation never runs the dispatch-only jobs.
 
 `github.sha` pins the selected execution revision for reproducibility. It is not
 proof of approval and does not isolate credentials from a malicious repository
@@ -58,6 +58,38 @@ template descriptions by scenario accuracy rather than a 100-character limit.
 Run tests and review the final diff before appending an authorized commit to the
 existing upstream PR branch. Preserve unrelated content and never force-push,
 approve or merge automatically. Do not execute sample code during prose review.
+
+## Template ZIP publication
+
+The validation job packages each distinct `templates[].path` from the catalog's
+`repo` and pinned `commitSha`. It reads Git objects without checking out or
+executing the samples. Each ZIP starts at the template root, preserves tracked
+file paths and executable bits, and rejects symlinks, submodules, unsafe paths,
+and templates over 64 MiB compressed or 256 MiB expanded. The source license
+notice travels in the ZIP comment without adding files outside the template.
+The catalog retains its
+upstream provenance for Markdown links and adds `downloadUrl`, `sha256`, and
+`sizeBytes` to each template entry. Packaging also runs on a no-change source
+scan, so an existing snapshot can acquire these fields without advancing its pin.
+
+The read-only artifact contains `sample-catalog.json` and `assets/*.zip`.
+It can also be generated locally with Git and Python 3.12:
+
+```sh
+python .github/scripts/package_sample_templates.py build samples/hosted-agent/sample-catalog.json /path/to/new-bundle
+```
+
+Only a non-validation maintainer dispatch on `template/dev`,
+`template/pre-release`, or `template/stable` in `microsoft/foundry-dev-tools`
+can publish. The job uploads assets to a draft versioned Release and verifies
+their upload state, SHA-256 digests, and sizes. It then publishes the Release
+and verifies the canonical download URLs before opening the existing
+catalog-only draft PR. Versioned assets are shared
+across channels: catalog promotion keeps the same URLs, and these Releases
+never become the repository's Latest release. An identical verified release is
+reused; assets are never overwritten. If an upload leaves an incomplete draft,
+a maintainer must remove or repair that draft before rerunning. Keep published
+assets available as long as any supported catalog can reference them.
 
 ## Credentials and validation
 

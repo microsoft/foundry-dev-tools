@@ -1,6 +1,13 @@
 name: Sync Sample Catalog
 
 on:
+  pull_request:
+    branches: [template/dev, template/pre-release, template/stable]
+    paths:
+      - '.github/workflows/sync-sample-catalog.yml'
+      - '.github/workflows/catalog-sync-stage.yml'
+      - '.github/scripts/*sample*'
+      - 'samples/hosted-agent/sample-catalog.json'
   workflow_dispatch:
     inputs:
       commit_sha:
@@ -9,14 +16,13 @@ on:
         type: string
         default: ""
       validation_only:
-        description: "Generate and validate artifact only; do not create a branch or PR."
+        description: "Generate and validate artifacts only; do not publish a release or create a branch or PR."
         required: false
         type: boolean
         default: false
 
-# Least-privilege for the default GITHUB_TOKEN: only what `actions/checkout`
-# needs. All writes (push branch + create PR) are performed via the GitHub
-# App token generated below, not GITHUB_TOKEN.
+# Read-only except in the gated release job. The GitHub App token still
+# creates the catalog draft PR.
 permissions:
   contents: read
 
@@ -29,6 +35,7 @@ concurrency:
 jobs:
   scan:
     name: 1. Scan sample changes
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     outputs:
       source_sha: ${{ steps.resolve-sha.outputs.sha }}
@@ -133,14 +140,15 @@ jobs:
       AZURE_OPENAI_DEPLOYMENT: ${{ secrets.AZURE_OPENAI_DEPLOYMENT }}
 
   validate:
-    name: 5. Write and validate catalog
+    name: 5. Package templates and validate catalog
     needs: [scan, details]
-    if: ${{ !cancelled() && needs.scan.result == 'success' && (needs.details.result == 'success' || needs.scan.outputs.has_changes == 'false') }}
+    if: ${{ !cancelled() && (github.event_name == 'pull_request' || (needs.scan.result == 'success' && (needs.details.result == 'success' || needs.scan.outputs.has_changes == 'false'))) }}
     runs-on: ubuntu-latest
     outputs:
       has_changes: ${{ steps.diff.outputs.has_changes }}
-      source_sha: ${{ needs.scan.outputs.source_sha }}
-      catalog_artifact: ${{ format('validated-sample-catalog-{0}-{1}', github.run_id, github.run_attempt) }}
+      source_sha: ${{ steps.package.outputs.source_sha }}
+      release_tag: ${{ steps.package.outputs.release_tag }}
+      catalog_artifact: ${{ format('validated-sample-catalog-bundle-{0}-{1}', github.run_id, github.run_attempt) }}
     env:
       REPO_ROOT: ${{ github.workspace }}
       AI_REFINE: 'false'
@@ -157,6 +165,11 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Download completed Details state
         if: ${{ needs.scan.outputs.has_changes == 'true' }}
         uses: actions/download-artifact@v4
@@ -172,7 +185,24 @@ jobs:
           export CATALOG_SYNC_STATE="$RUNNER_TEMP/catalog-sync/state.json"
           node .github/scripts/generate_sample_catalog.mjs --sync-stage write "$SOURCE_SHA"
 
-      - name: Validate catalog snapshot
+      - name: Test template packaging
+        run: python -B .github/scripts/package_sample_templates_test.py
+
+      - name: Package pinned templates
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          catalog_file="samples/hosted-agent/sample-catalog.json"
+          bundle="$RUNNER_TEMP/catalog-bundle"
+          tag=$(python .github/scripts/package_sample_templates.py build "$catalog_file" "$bundle")
+          cp "$bundle/sample-catalog.json" "$catalog_file"
+          source_sha=$(jq -r .commitSha "$catalog_file")
+          echo "release_tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "source_sha=$source_sha" >> "$GITHUB_OUTPUT"
+          echo "- Packaged pinned source \`$source_sha\` for release \`$tag\`." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Validate enriched catalog snapshot
         run: node --test .github/scripts/sample_catalog_cards.test.mjs
 
       - name: Detect catalog changes
@@ -215,26 +245,30 @@ jobs:
 
           echo "has_changes=true" >> "$GITHUB_OUTPUT"
 
-      - name: Upload validated catalog
+      - name: Upload validated catalog and ZIPs
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ format('validated-sample-catalog-{0}-{1}', github.run_id, github.run_attempt) }}
-          path: |
-            samples/hosted-agent/sample-catalog.json
+          name: ${{ format('validated-sample-catalog-bundle-{0}-{1}', github.run_id, github.run_attempt) }}
+          path: ${{ runner.temp }}/catalog-bundle
           if-no-files-found: error
           retention-days: 7
 
-      - name: Report validation-only result
-        if: ${{ inputs.validation_only }}
+      - name: Report read-only validation
+        if: ${{ github.event_name == 'pull_request' || inputs.validation_only || !contains(fromJSON('["refs/heads/template/dev","refs/heads/template/pre-release","refs/heads/template/stable"]'), github.ref) }}
         shell: bash
         run: |
-          echo "Validation-only run: catalog generated and validated. No branch or PR was created." >> "$GITHUB_STEP_SUMMARY"
+          echo "Validation only: no GitHub Release, branch, or catalog PR was created." >> "$GITHUB_STEP_SUMMARY"
 
   publish:
-    name: 6. Create draft pull request
+    name: 6. Publish template assets, then create draft pull request
     needs: validate
-    if: ${{ !inputs.validation_only && needs.validate.outputs.has_changes == 'true' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'microsoft/foundry-dev-tools' && !inputs.validation_only && contains(fromJSON('["refs/heads/template/dev","refs/heads/template/pre-release","refs/heads/template/stable"]'), github.ref) && needs.validate.outputs.has_changes == 'true' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: hosted-agent-template-release
+      cancel-in-progress: false
     env:
       PR_LABEL_CANDIDATES: |
         automated-pr
@@ -248,11 +282,64 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Download validated catalog
+      - name: Download validated catalog and ZIPs
         uses: actions/download-artifact@v4
         with:
           name: ${{ needs.validate.outputs.catalog_artifact }}
-          path: samples/hosted-agent
+          path: ${{ runner.temp }}/catalog-bundle
+
+      - name: Publish and verify versioned template release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          TAG: ${{ needs.validate.outputs.release_tag }}
+          WORKFLOW_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/catalog-bundle"
+          catalog="$bundle/sample-catalog.json"
+          shopt -s nullglob
+          assets=("$bundle"/assets/*.zip)
+          if [[ ${#assets[@]} -eq 0 ]]; then
+            echo "No template ZIP assets to publish." >&2
+            exit 1
+          fi
+
+          find_release() {
+            gh api --paginate "repos/$REPOSITORY/releases?per_page=100" \
+              --jq ".[] | select(.tag_name == \"$TAG\") | [.id, .draft] | @tsv"
+          }
+          release=$(find_release)
+          if [[ -z "$release" ]]; then
+            gh release create "$TAG" --repo "$REPOSITORY" --draft --latest=false \
+              --target "$WORKFLOW_SHA" --title "Hosted agent templates: $TAG" \
+              --notes "Versioned ZIP assets for the hosted-agent sample catalog." "${assets[@]}"
+            release=$(find_release)
+          fi
+          read -r release_id draft <<< "$release"
+          if [[ ! "$release_id" =~ ^[0-9]+$ || ! "$draft" =~ ^(true|false)$ ]]; then
+            echo "Expected one GitHub Release for $TAG." >&2
+            exit 1
+          fi
+
+          verify_assets() {
+            gh api --paginate --slurp "repos/$REPOSITORY/releases/$release_id/assets?per_page=100" \
+              | python3 .github/scripts/package_sample_templates.py verify-assets "$catalog" "$@"
+          }
+          # Never overwrite assets already referenced by a catalog.
+          if [[ "$draft" == 'true' ]]; then
+            verify_assets --draft
+            gh release edit "$TAG" --repo "$REPOSITORY" --draft=false --latest=false
+          fi
+          published_id=$(gh api "repos/$REPOSITORY/releases/tags/$TAG" --jq 'select(.draft == false) | .id')
+          if [[ "$published_id" != "$release_id" ]]; then
+            echo "Release $TAG is not publicly published." >&2
+            exit 1
+          fi
+          verify_assets
+
+          cp "$catalog" samples/hosted-agent/sample-catalog.json
 
       - name: Generate GitHub App token
         id: app-token
@@ -339,6 +426,7 @@ jobs:
             - Deletion-only membership changes also require Details review for surviving cards; removing a whole card does not.
             - New cards are created only when no compatible candidate fits; their Details and one primary Pattern are AI-generated for review.
             - The catalog commitSha advances only when templates are added or removed. It also pins the implementations of surviving templates to that revision.
+            - Each template points to a versioned, flat-root ZIP of its pinned source, with SHA-256 and compressed size. Release assets are verified before this PR is opened.
             - Failed AI generation/review, incomplete audits, unknown README references, incomplete scans, or invalid grouping stop the job before PR creation. Verified source references do not replace human review of semantic accuracy.
             - CI ends after creating this Draft PR. Final scenario accuracy, natural wording and minimal Details changes are reviewed locally with the `review-sample-catalog` skill against the pinned source. Confirmed corrections are tested and committed to this PR branch only when authorized; no CI editorial correction, approval or merge is automated.
 
