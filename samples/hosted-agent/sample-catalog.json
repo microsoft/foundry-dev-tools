@@ -1943,18 +1943,17 @@
             "title": "Delegate to a remote specialist",
             "categoryId": "multi-agent-orchestration",
             "details": {
-                "summary": "Send questions to a remote specialist through a Toolbox and summarize its answers.",
-                "whatItDoes": "Discovers a specialist through a Foundry Toolbox and forwards suitable questions over A2A. Tool execution is client-side or platform-managed, depending on the implementation, and some implementations load toolbox tools from a remote A2A agent card at runtime.",
+                "summary": "Delegate questions to remote A2A specialists and summarize their results.",
+                "whatItDoes": "Agent Framework and LangGraph callers delegate through a Foundry Toolbox, with client-side or platform-managed tool execution depending on the implementation. The native A2A Travel Planner discovers agent cards at configured flight and hotel endpoints and calls the specialists directly. Only those specialists use the web-search Toolbox.",
                 "whyUseIt": "Connect independently hosted agents while keeping the user-facing conversation in a caller agent.",
-                "exampleScenario": "Ask the concierge to multiply 15 by 23 or handle another delegated question and receive the remote specialist's result.",
+                "exampleScenario": "Ask a concierge to multiply 15 by 23, or ask Travel Planner to research flights and hotels and return cited findings.",
                 "bestFit": "Teams prototyping cross-agent delegation with Agent Framework, LangGraph or Copilot SDK.",
                 "capabilities": [
-                    "Discovers delegation tools",
+                    "Discovers delegation tools or specialist agent cards",
                     "Calls a remote A2A specialist",
-                    "Summarizes the returned answer",
-                    "Loads tools from agent cards"
+                    "Summarizes the returned answer"
                 ],
-                "whatItGenerates": "A caller project and connection configuration for the chosen framework. The executor remains a separate deployment, and some implementations add planner-side web-search configuration.",
+                "whatItGenerates": "An Agent Framework or LangGraph caller project with Toolbox connection configuration for a separately deployed executor, or a native A2A Travel Planner project with deployable flight and hotel specialists and endpoint configuration.",
                 "requirements": [
                     "Model deployment, Toolbox, A2A executor"
                 ]
@@ -3313,7 +3312,7 @@
         },
         {
             "id": "a2a-echo-agent",
-            "title": "Test with an echo agent",
+            "title": "Test A2A task storage",
             "categoryId": "just-the-basics",
             "details": {
                 "summary": "Return incoming text as a completed A2A task artifact without calling a model.",
@@ -3342,9 +3341,9 @@
             "categoryId": "knowledge-rag-memory",
             "details": {
                 "summary": "Warm application-owned resources before snapshot and restore them safely after session restore.",
-                "whatItDoes": "Implements hosted-agent before-snapshot and after-restore hooks around application-owned state, including a preloaded knowledge index, client teardown, and client rebuild. It keeps the lifecycle logic idempotent and retry-safe and shows how to surface hook telemetry.",
-                "whyUseIt": "Use it to explore memory-snapshot lifecycle handling for hosted agents without assuming whole-process freshness or real integration behavior.",
-                "exampleScenario": "A support knowledge agent loads its index during warm-up, releases model clients before snapshot, then reseeds and rebuilds them after restore before answering requests.",
+                "whatItDoes": "Answers support questions by searching a preloaded knowledge index and calling the configured Foundry model. The bundled azure.yaml leaves memory snapshots disabled. When enabled, idempotent, retry-safe hooks release model clients before snapshot, rebuild them after restore, and emit telemetry.",
+                "whyUseIt": "See which application-owned resources can survive a snapshot and which must be rebuilt after restore.",
+                "exampleScenario": "With snapshots enabled, a support knowledge agent loads its index during warm-up, releases model clients before snapshot, then reseeds randomness and rebuilds its clients after restore before answering requests.",
                 "bestFit": "Developers validating memory-snapshot hooks for application-owned resources in a Responses hosted agent.",
                 "capabilities": [
                     "Warms application-owned state before snapshot",
@@ -3353,9 +3352,9 @@
                     "Keeps hooks retry-safe",
                     "Emits hook telemetry"
                 ],
-                "whatItGenerates": "A Python Responses hosted-agent sample with memory-snapshot hook wiring, local warm-up, readiness handling, and restore-time resource management. The implementation demonstrates snapshot behavior rather than a real external knowledge or model service integration.",
+                "whatItGenerates": "A Python Responses hosted-agent sample with a bundled knowledge base, Foundry model integration, memory-snapshot hook wiring, local warm-up, readiness handling, and restore-time resource management.",
                 "requirements": [
-                    "Python 3.13, uv"
+                    "Python 3.13, uv, model deployment"
                 ]
             },
             "templatePaths": [
