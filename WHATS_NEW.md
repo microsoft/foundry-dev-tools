@@ -1,5 +1,22 @@
 # What's New in Foundry Toolkit for VS Code
 
+## Version 1.6.24 - 9 December, 2026
+
+This release of Microsoft Foundry Toolkit for VS Code resolves environment variables during hosted-agent deployment, improves hosted-agent sample downloads, and makes it easier to recover from Foundry sign-in errors.
+
+### Added
+
+- **Hosted-agent deployment**: Resolve environment-variable placeholders declared in `azure.yaml` or `agent.yaml` using the active Azure Developer CLI (`azd`) environment, the project's `.env` file, or the VS Code process environment, in that order.
+
+### Changed
+
+- **Hosted-agent samples**: The Toolkit downloads the selected sample as a versioned ZIP when one is available, verifies it before extraction, and reuses the cached download when you scaffold the same version again.
+
+### Fixed
+
+- **Multi-service hosted-agent projects**: Switching services in `azure.yaml` now refreshes the deployment's environment variables and uses the selected service's Dockerfile instead of retaining the previous service's default.
+- **Foundry sign-in recovery**: Opening or refreshing **Agents** can prompt you to sign in when needed. After sign-in, resource sections that failed to load retry automatically, and simultaneous sign-in errors no longer produce duplicate notifications.
+
 ## Version 1.6.23 - 2 December, 2026
 
 This release of Microsoft Foundry Toolkit for VS Code expands LangGraph Python code generation across deployed models, Prompt Agents, and local agents. It also restores deployment for legacy hosted-agent manifests and improves Copilot tracing guidance for LangGraph workspaces.
