@@ -2,6 +2,28 @@
 
 Notable changes to the Microsoft Foundry Canvas plugin for GitHub Copilot App.
 
+## Version 1.0.22
+
+This release adds LangGraph support for Hosted Agents, checks Azure Developer CLI (`azd`) availability up front, speeds up Agent Inspector loading, and improves signed-out startup, project switching, and resource loading.
+
+### Added
+
+- **LangGraph for Hosted Agents**: Choose **LangGraph** alongside **Microsoft Agent Framework** from the **Hello world** starting prompt or the **SDK** menu in **Agent catalog**.
+
+### Changed
+
+- **Azure Developer CLI setup**: Check whether `azd` is installed before sign-in and show install instructions with **Check again** up front when it is missing.
+- **Agent Inspector**: Trim unused studio code from the Agent Inspector bundle for faster loading.
+- **Project selection**: Let Copilot Chat update your selected Foundry project in the active Canvas without requiring an explicit endpoint.
+
+### Fixed
+
+- **Signed-out startup**: Hide premature Prompt Agent region warnings, collapse later workflow steps until you sign in, and prompt for sign-in when opening resource or agent pickers.
+- **Directory and project switching**: Explain why **Switch directory** waits while Copilot or agent creation is running, and allow switching subscriptions and projects during regular Chat turns. Related: [#993](https://github.com/microsoft/foundry-dev-tools/issues/993).
+- **Project-bound agents**: Disable **Subscription** and **Project** switching in the project menu when the active workspace agent is already bound to a configured Foundry project.
+- **Model and guardrail loading**: Keep deployed models usable even if connected-model discovery fails, and show clearer project-lookup errors for guardrails.
+- **Skill updates**: Avoid redundant skill reloads when reopening Canvas and download `azure-skills` releases directly to avoid GitHub API rate limits.
+
 ## Version 1.0.21
 
 This release tightens Agent Inspector session access, updates governance policy portal links, and fixes directory-switching and agent-creation behavior.
