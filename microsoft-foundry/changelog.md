@@ -2,6 +2,14 @@
 
 Notable changes to the Microsoft Foundry Canvas plugin for GitHub Copilot App.
 
+## Version 1.0.23
+
+This release keeps Builder cards at full width on wide viewports.
+
+### Fixed
+
+- **Builder layout**: Keep sign-in, project, and workflow cards centered at full width on wide viewports instead of collapsing to a narrow strip.
+
 ## Version 1.0.22
 
 This release adds LangGraph support for Hosted Agents, checks Azure Developer CLI (`azd`) availability up front, speeds up Agent Inspector loading, and improves signed-out startup, project switching, and resource loading.
