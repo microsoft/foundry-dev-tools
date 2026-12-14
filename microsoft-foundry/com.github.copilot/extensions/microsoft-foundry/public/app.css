@@ -1432,7 +1432,7 @@ body {
 .copilot-status-bar, .update-bar { border: 0; border-radius: 6px; background: var(--bg); font-size: var(--canvas-font-body); }
 .panel-shell :is(button, a[href]):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (min-width: 640px) {
-    .panel-shell { padding-inline: max(24px, calc((100vw - 640px) / 2)); }
+    .panel-shell { padding-inline: max(24px, calc((100% - 640px) / 2)); }
     .row-deploy { flex-direction: row; flex-wrap: wrap; }
     .row-deploy .action-prerequisite { flex-basis: 100%; }
 }
