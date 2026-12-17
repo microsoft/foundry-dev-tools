@@ -1,5 +1,20 @@
 # What's New in Foundry Toolkit for VS Code
 
+## Version 1.6.25 - 16 December, 2026
+
+This release of Microsoft Foundry Toolkit for VS Code updates featured Foundry models, improves reasoning model tool routing and Copilot Chat token reporting, and makes model catalog loading more resilient.
+
+### Changed
+
+- **Popular Foundry models**: Updated the featured popular models and ordering in the Model Catalog, including OpenAI GPT 6.2 Astra, Claude Fable 5.2, and the latest Microsoft Foundry models.
+- **Open in VS Code solution templates**: Disabled URL-based solution template entrypoints for VS Code Web and VS Code Local while preserving other Open in VS Code scenarios.
+
+### Fixed
+
+- **Reasoning models with function tools**: Microsoft Foundry reasoning models using custom, MCP, or agent function tools with reasoning enabled now route directly to the Responses API, fall back and cache the Responses API preference when Chat Completions rejects tool calls, and surface Responses API errors instead of falling through to Chat Completions.
+- **Copilot Chat token usage and counting**: The Microsoft Foundry Copilot Chat provider now forwards prompt, completion, and cached token usage (including Anthropic cache tokens) to VS Code Copilot and supports local token counting.
+- **Foundry model catalog loading**: Transient failures when fetching the Microsoft Foundry model catalog now retry automatically and report a catalog fetch failure instead of a misleading model-not-found error when retries are exhausted.
+
 ## Version 1.6.24 - 9 December, 2026
 
 This release of Microsoft Foundry Toolkit for VS Code resolves environment variables during hosted-agent deployment, improves hosted-agent sample downloads, and makes it easier to recover from Foundry sign-in errors.
