@@ -24,6 +24,7 @@ Start with the workflow that fits how you work. These tools work together, so yo
 | 🧠 **Foundry Skills** | Give your coding agent reusable guidance for Foundry development. The Microsoft Foundry Skill helps it build, deploy, and manage agents and models with `azd`. | [Skill guide](https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/use-microsoft-foundry-skill) | [Release notes](https://github.com/microsoft/GitHub-Copilot-for-Azure/releases) |
 | 💻 **Foundry Toolkit for VS Code** | Discover models, build and test agents, evaluate results, and manage Foundry resources without leaving VS Code. Formerly AI Toolkit. | [Toolkit documentation](https://code.visualstudio.com/docs/intelligentapps/overview?azure-portal=true) | [Release notes](https://microsoft.github.io/foundry-dev-tools/) |
 | 🎨 **Foundry Canvas** | Design, configure, test, and deploy hosted agents from a guided side panel in GitHub Copilot App, with Copilot making the code changes. | [Canvas overview](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/foundry-canvas) | [Release notes](./microsoft-foundry/changelog.md) |
+| [ReMynd](https://remyndai.com) | Desktop app that gives your computer local photographic memory for you and your AI agents; works with Claude Code, Codex, or any MCP agent on the free plan. | - | - |
 
 <a id="get-started"></a>
 
