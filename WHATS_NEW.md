@@ -1,5 +1,24 @@
 # What's New in Foundry Toolkit for VS Code
 
+## Version 1.6.26 - 23 December, 2026
+
+This release of Microsoft Foundry Toolkit for VS Code adds inspection views for hosted agents, makes model deployment errors easier to resolve, and improves how you find and upload project skills. It also fixes output limits in Copilot Chat and validates ONNX repetition settings before inference.
+
+### Added
+
+- **Hosted Agent Playground**: Use **Inspect** to find sessions and available traces in one place. The new **Tasks** and **State stores** views (preview) let you inspect task status and stored items, and open a task's associated session in the Playground.
+
+### Changed
+
+- **Model deployment errors**: The deployment form shows errors next to the relevant fields or in a banner, with actions such as opening quota management when applicable.
+- **Project skills**: The **Skills** tab displays skill display names and includes them in search. When you upload a `SKILL.md` file, the Toolkit uses the name in its front matter as the display name.
+
+### Fixed
+
+- **Copilot Chat output limits**: Supported models use their configured maximum output limits instead of the lower Playground defaults. Copilot Chat no longer shows a Playground warning when a response reaches its output limit.
+- **ONNX repetition penalty**: The Playground labels the control **Repetition Penalty**, explains that `1` leaves repetition unchanged, and rejects values of zero or less before inference.
+- **Agent Inspector accessibility**: Loading indicators now have accessible labels for conversation setup, entity loading, and running executors.
+
 ## Version 1.6.25 - 16 December, 2026
 
 This release of Microsoft Foundry Toolkit for VS Code updates featured Foundry models, improves reasoning model tool routing and Copilot Chat token reporting, and makes model catalog loading more resilient.
