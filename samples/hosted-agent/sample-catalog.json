@@ -3079,7 +3079,7 @@
             "title": "Resilient Workflow",
             "categoryId": "human-in-the-loop-async-events",
             "details": {
-                "summary": "Host a workflow that survives agent crashes and resumes pending tool calls after process restart.",
+                "summary": "Host a long-running workflow that survives agent crashes and resumes pending tool calls after a restart.",
                 "whatItDoes": "Runs a model-backed workflow with resilient background Responses enabled. The samples register executors/tools that intentionally terminate the host (for example, a simulate_crash tool); the hosting layer persists a durable checkpoint so a replacement process can restore workflow state and deliver pending tool results to resume the interrupted turn.",
                 "whyUseIt": "Validate durable workflow checkpoints, recovery semantics, and how stored background Responses continue after an agent host crashes and is restarted. It demonstrates configuration and runtime considerations needed to build crash-resilient hosted agents.",
                 "exampleScenario": "Invoke a stored background response that instructs the model to call simulate_crash. Observe the agent process exit, let the platform start a replacement, follow the same response ID, and confirm the resumed response completes with the original function call's result.",
